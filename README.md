@@ -2,11 +2,11 @@
 
 Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的核科技（HBM-NTM 1.0.27_X5896）为核心，搭配 HQM 任务书提供章节式引导。
 
-当前版本：**v0.5.0 · 序章 + 第一章 + 第二章 + 第三章体验版（联机优化与皮肤修复）**
+当前版本：**v0.4.2 · 序章 + 第一章 + 第二章 + 第三章体验版（联机优化与皮肤修复）**
 
 ## 下载
 
-前往 [Releases](../../releases/latest) 下载 `aschers-requiem-v0.5.0-cf.zip`（约 108 MB，CurseForge 整合包格式，可直接拖入 PCL2 窗口安装）。
+前往 [Releases](../../releases/latest) 下载 `aschers-requiem-v0.4.2-cf.zip`（约 108 MB，CurseForge 整合包格式，可直接拖入 PCL2 窗口安装）。
 
 ## 环境要求
 
@@ -16,7 +16,7 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 
 ## 安装步骤
 
-1. 把 `aschers-requiem-v0.5.0-cf.zip` **直接拖进 PCL2 窗口**，等待它识别为整合包。
+1. 把 `aschers-requiem-v0.4.2-cf.zip` **直接拖进 PCL2 窗口**，等待它识别为整合包。
 2. 确认安装后，PCL2 会自动下载 Minecraft 1.7.10 与 Forge 10.13.4.1614，并把包内 `overrides/`（mods、config、光影等）释放到版本「灰烬余晖」。
 3. 启动游戏前确认使用 **Java 8（64 位）**，且不要添加 `-Dfile.encoding=UTF-8`。
 4. 进入游戏后**新建世界**，进入存档会自动收到任务书；打开任务书首页即为自定义封面，翻开即可看到序章、第一章、第二章与第三章任务（开启版本隔离时中文显示最稳妥）。
