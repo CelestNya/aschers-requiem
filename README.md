@@ -92,16 +92,16 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 
 - **公共 worktree 目录**：统一放在仓库外面的 `D:\Projects\worktrees\` 下，不要把 worktree 建在别的 git 仓库内部，也不要和测试运行目录 `runtime\` 混用。
 - **规则**：同一个分支不能同时被两个 worktree checkout。所以给 worktree 加新功能分支时统一用 `-b feat/<名字>` 新建分支（基于主线最新提交）。
-- **模组仓 worktree**（主工作区在 `D:\Projects\aschers-requiem\keel-fork`，基线 worktree 在 `keel-baseline-wt`）：
+- **模组仓 worktree**（主工作区在 `D:\Projects\aschers-requiem\mod`，基线 worktree 在 `keel-baseline-wt`）：
 
   ```bash
-  git -C D:/Projects/aschers-requiem/keel-fork worktree add D:/Projects/worktrees/mod-<名字> -b feat/<名字> ascherslink-1.7.10
+  git -C D:/Projects/aschers-requiem/mod worktree add D:/Projects/worktrees/mod-<名字> -b feat/<名字> ascherslink-1.7.10
   ```
 
-- **整合包仓 worktree**（主工作区在 `D:\Projects\aschers-requiem\pack-fork`）：
+- **整合包仓 worktree**（主工作区在 `D:\Projects\aschers-requiem\pack`）：
 
   ```bash
-  git -C D:/Projects/aschers-requiem/pack-fork worktree add D:/Projects/worktrees/pack-<名字> -b feat/<名字> main
+  git -C D:/Projects/aschers-requiem/pack worktree add D:/Projects/worktrees/pack-<名字> -b feat/<名字> main
   # 若该 worktree 里需要子模块源码：
   git -C D:/Projects/worktrees/pack-<名字> submodule update --init
   ```

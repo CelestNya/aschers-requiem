@@ -7,7 +7,7 @@
 
 | 项 | 值 |
 |---|---|
-| 模组源码目录 | `D:\Projects\aschers-requiem\keel-fork` |
+| 模组源码目录 | `D:\Projects\aschers-requiem\mod`（原 `keel-fork`） |
 | 模组分支 / 提交 | `ascherslink-1.7.10` / `55e181b`（上游直接父提交为 `c56868c`；用户已明确决定**不拆 commit**，保持现状审计） |
 | 正式 jar 路径 | `keel-fork\platform\legacy\versions\1.7.10-forge\build\libs\ascherslink-0.1.0+1.7.10-forge.jar` |
 | dist 副本路径 | `D:\Projects\aschers-requiem\dist\ascherslink-0.1.0+1.7.10-forge.jar` |
@@ -134,5 +134,5 @@
 ## 5. Git 远端状态（2027-01-01 整理后）
 
 - **上游 `LeHon-HCl/aschers-requiem`**：原 PR #1 已于 2027-01-01 **主动撤回关闭（CLOSED）**，上游分支与文件零改动。待本 fork 内整理与代码审计完成、复测达标后再评估是否重新向上游提 PR。
-- **本 fork `CelestNya/aschers-requiem`**：默认分支 `main` 为定制版配方与文档主线（已包含原 `feat/ascherslink` 的提交，并在根目录新增 `pack-recipe.json` 配方文件；后续整理已在 `vendor/AschersLink` 加入指向 `CelestNya/Keel.git` 的子模块并钉在 `55e181b`，与独立目录 `keel-fork` 的审计 checkout 互不影响）。候选预发布 `v0.4.3-ascherslink`（tag 指向 `55b2e7a`，该提交为 `main` 祖先）与 zip 资产保留在 fork Releases 供内测下载，SHA-256 不变。
-- **模组 fork `CelestNya/Keel`**：远端分支 `ascherslink-1.7.10` 为 `55e181b`（与本地 `keel-fork` 一致，未改动）。注意本地 `keel-fork` 的 remote 命名：`origin` 指向上游作者 `chaoji233/Keel`（已本地禁用 push），我们自己的 fork remote 名为 `celestnya`。
+- **本 fork `CelestNya/aschers-requiem`**：默认分支 `main` 为定制版配方与文档主线（已包含原 `feat/ascherslink` 的提交，并在根目录新增 `pack-recipe.json` 配方文件；后续整理已在 `vendor/AschersLink` 加入指向 `CelestNya/Keel.git` 的子模块并钉在 `55e181b`，与独立目录 `mod/`（原 `keel-fork`）的审计 checkout 互不影响）。候选预发布 `v0.4.3-ascherslink`（tag 指向 `55b2e7a`，该提交为 `main` 祖先）与 zip 资产保留在 fork Releases 供内测下载，SHA-256 不变。
+- **模组 fork `CelestNya/Keel`**：远端分支 `ascherslink-1.7.10` 为 `55e181b`（与本地 `mod/`（原 `keel-fork`）一致，未改动）。注意本地 `mod/` 的 remote 命名：`origin` 指向上游作者 `chaoji233/Keel`（已本地禁用 push），我们自己的 fork remote 名为 `celestnya`。
