@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "pack_name": "灰烬余晖",
+  "target_version": "v0.4.3-ascherslink",
+  "base": {
+    "version": "v0.4.2",
+    "zip_name": "aschers-requiem-v0.4.2-cf.zip",
+    "release_page": "https://github.com/LeHon-HCl/aschers-requiem/releases",
+    "sha256": "5f304a2a9c83bf2be8c211150abb5599cdf5fec03acb9335e2961726eecf817e"
+  },
+  "remove_mods": [
+    "AschersRequiem-NetFix-1.0.jar"
+  ],
+  "add_mods": [
+    {
+      "file": "ascherslink-0.1.0+1.7.10-forge.jar",
+      "sha256": "3115ae3db20ca8da0b5d38e0bcaecf12b97e21e74f45cb1557b9a88f546add85",
+      "bytes": 1799040,
+      "source_repo": "CelestNya/Keel",
+      "source_ref": "ascherslink-1.7.10",
+      "source_commit": "55e181bb30755e70281001c52813ae942a42f919"
+    }
+  ],
+  "expected_mod_jar_count": 32,
+  "forbidden_mod_substrings": [
+    "netfix",
+    "fastchunkcodec",
+    "keel"
+  ],
+  "output_zip_name": "aschers-requiem-v0.4.3-ascherslink-cf.zip",
+  "expected_output_sha256": "b78e851f92f6df5c225eb52c1d5978943eb92e81d819eb37e08cb7de90790b4b"
+}

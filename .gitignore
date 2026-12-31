@@ -1,0 +1,15 @@
+# Build & packaging outputs (upload to Releases, never commit to git)
+build/
+dist/
+releases/
+*.zip
+*.zip.tmp
+
+# Runtime / test instances
+runtime/
+run/
+
+# Python / Gradle caches
+__pycache__/
+*.pyc
+.gradle/

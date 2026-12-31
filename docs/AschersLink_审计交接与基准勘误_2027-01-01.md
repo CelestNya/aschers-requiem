@@ -13,7 +13,7 @@
 | dist 副本路径 | `D:\Projects\aschers-requiem\dist\ascherslink-0.1.0+1.7.10-forge.jar` |
 | 正式 jar 大小 / SHA-256 | 1,799,040 B / `3115ae3db20ca8da0b5d38e0bcaecf12b97e21e74f45cb1557b9a88f546add85`（两处哈希一致） |
 | 候选整合包 zip | `D:\Projects\aschers-requiem\releases\aschers-requiem-v0.4.3-ascherslink-cf.zip`（115,024,641 B，SHA-256 `b78e851f92f6df5c225eb52c1d5978943eb92e81d819eb37e08cb7de90790b4b`） |
-| 本整合包仓库分支 | `feat/ascherslink`（上一提交 `55b2e7a`，本次为其追加审计勘误提交；**本地提交，未 push**） |
+| 本整合包仓库分支 | 本 fork `CelestNya/aschers-requiem` 的 `main`（原 `feat/ascherslink` 已合入 `main` 并推送到 fork；上游零改动） |
 
 ### 1.1 审计时建议重点看的代码与“已验证/未验证”底细
 以下用直白名称列出，括号内附源码标识便于检索：
@@ -131,8 +131,8 @@
 - “让区块让路”降低满载 ping、“修复原版 24h 锁死”、未经证实的“区块恶性 bug 已修”；
 - 直接搬 Keel 官方 41%/77%/96.45% 或 66.2% 当整合包实测数字。
 
-## 5. Git 远端状态（本次未动任何远端）
+## 5. Git 远端状态（2027-01-01 整理后）
 
-- `CelestNya/Keel` 远端分支 `ascherslink-1.7.10` 已包含 `55e181b`。
-- `CelestNya/aschers-requiem` 远端分支 `feat/ascherslink` 当前停在 `55b2e7a`；本次新提交**仅在本地**。
-- fork 预发布 `v0.4.3-ascherslink` 及同名 tag、上游 PR #1（`LeHon-HCl/aschers-requiem`）仍存在。用户尚未拍板撤除方案（A：撤预发布与 tag 并改 PR 链接 / B：连 PR 与 `feat/ascherslink` 远端分支一起撤 / C：再撤 `CelestNya/Keel` 远端分支）。审计前请勿擅自 push 或删除远端资产。
+- **上游 `LeHon-HCl/aschers-requiem`**：原 PR #1 已于 2027-01-01 **主动撤回关闭（CLOSED）**，上游分支与文件零改动。待本 fork 内整理与代码审计完成、复测达标后再评估是否重新向上游提 PR。
+- **本 fork `CelestNya/aschers-requiem`**：默认分支 `main` 为定制版配方与文档主线（已包含原 `feat/ascherslink` 的提交，并在根目录新增 `pack-recipe.json` 配方文件）。候选预发布 `v0.4.3-ascherslink`（tag 指向 `55b2e7a`，该提交为 `main` 祖先）与 zip 资产保留在 fork Releases 供内测下载，SHA-256 不变。
+- **模组 fork `CelestNya/Keel`**：远端分支 `ascherslink-1.7.10` 为 `55e181b`（与本地 `keel-fork` 一致，未改动）。注意本地 `keel-fork` 的 remote 命名：`origin` 指向上游作者 `chaoji233/Keel`（已本地禁用 push），我们自己的 fork remote 名为 `celestnya`。

@@ -2,11 +2,11 @@
 
 Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的核科技（HBM-NTM 1.0.27_X5896）为核心，搭配 HQM 任务书提供章节式引导。
 
-当前版本：**v0.4.3-ascherslink（联机网络栈 AschersLink 整合候选版，基于 v0.4.2）**
+当前版本：**v0.4.2 · 序章 + 第一章 + 第二章 + 第三章体验版（联机优化与皮肤修复）**
 
 ## 下载
 
-前往 [Releases](../../releases/latest) 下载最新发布的整合包 zip（约 110 MB，CurseForge 整合包格式，可直接拖入 PCL2 窗口安装）。本候选版的预构建 zip 与实测报告见对应 PR 描述及 `CelestNya/aschers-requiem` 的预发布。
+前往 [Releases](../../releases/latest) 下载 `aschers-requiem-v0.4.2-cf.zip`（约 108 MB，CurseForge 整合包格式，可直接拖入 PCL2 窗口安装）。
 
 ## 环境要求
 
@@ -16,7 +16,7 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 
 ## 安装步骤
 
-1. 把整合包 zip **直接拖进 PCL2 窗口**，等待它识别为整合包。
+1. 把 `aschers-requiem-v0.4.2-cf.zip` **直接拖进 PCL2 窗口**，等待它识别为整合包。
 2. 确认安装后，PCL2 会自动下载 Minecraft 1.7.10 与 Forge 10.13.4.1614，并把包内 `overrides/`（mods、config、光影等）释放到版本「灰烬余晖」。
 3. 启动游戏前确认使用 **Java 8（64 位）**，且不要添加 `-Dfile.encoding=UTF-8`。
 4. 进入游戏后**新建世界**，进入存档会自动收到任务书；打开任务书首页即为自定义封面，翻开即可看到序章、第一章、第二章与第三章任务（开启版本隔离时中文显示最稳妥）。
@@ -27,7 +27,7 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 
 - 游戏版本：Minecraft 1.7.10 / Forge 10.13.4.1614
 - 核心 mod：HBM 的核科技（HBM-NTM 1.0.27_X5896）、HQM 任务书（The Journey 4.4.4）、Iron Backpacks、Storage Drawers
-- 辅助 mod（共 32 个 jar，全部随包内置）：NotEnoughItems、JourneyMap 小地图、Mouse Tweaks、Inventory Tweaks、ShoulderSurfing、Waila/Wawla、SmoothFont、InputFix、I18nUpdateMod、AromaBackup、Angelica、Food Addition（羊肉等食物）、Backhand Unofficial（副手）、Lumy Skin Patch（皮肤修复）等，以及补丁 `AschersRequiem-FullscreenFix-1.0.jar`、`ascherslink-0.1.0+1.7.10-forge.jar`
+- 辅助 mod（共 32 个 jar，全部随包内置）：NotEnoughItems、JourneyMap 小地图、Mouse Tweaks、Inventory Tweaks、ShoulderSurfing、Waila/Wawla、SmoothFont、InputFix、I18nUpdateMod、AromaBackup、Angelica、Food Addition（羊肉等食物）、Backhand Unofficial（副手）、Lumy Skin Patch（皮肤修复）等，以及补丁 `AschersRequiem-FullscreenFix-1.0.jar`、`AschersRequiem-NetFix-1.0.jar`
 - 任务共 73 个，章节之间按主线串联解锁：
   - **序章 10 个**：从石镐到钢板，带玩家完成 NTM 入门；
   - **第一章 29 个**：主线 21 个（铁砧、拔丝、高炉、坩埚铸造、电路与焊接，为石油线做准备）+ 支线 8 个（赤铁矿/孔雀石熔炼、青金石→钴工具、太阳能发电）；
@@ -37,7 +37,7 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 - 定制补丁：HQM 与 QuestSheets 为修补版（任务图标显示所需数量、检测类任务实时进度、铁砧/铅砧任选判定、`/qs load` / `/qs save` 任务表导入导出、跨章节前置解锁等）；请勿用原版 jar 覆盖 `mods/` 中的 `[困难任务] HQM-The Journey-4.4.4.jar` 与 `QuestSheets-1.7.10-0.1.4.jar`。
 - 全屏修复：1.7.10 自带的 LWJGL 2.9.1 在部分多显示器 / 虚拟显示器环境下按 F11 全屏会卡死整机（显示模式枚举耗时 10 秒以上甚至 30~60 秒）。`mods/AschersRequiem-FullscreenFix-1.0.jar` 是 coremod，启动时把全屏模式解析改为直接采用桌面显示模式，绕开慢枚举；对 LWJGL 2.9.1 与 2.9.4 均生效，请勿删除。
 
-- 联机优化（AschersLink）：`mods/ascherslink-0.1.0+1.7.10-forge.jar` 取代原 `AschersRequiem-NetFix-1.0.jar`，是基于 Keel 1.7.10 fork（MIT）的单私有整合模组：合并 NetFix 的实用补丁思路（TCP_NODELAY、读超时放宽、5 字节帧长 varint、每 tick 收包上限提升，改用精确方法签名 ASM 转换）、FastChunkCodec 的 libdeflate 本地压缩与 Better LAN 面板。默认 AUTO 开启 QUIC（自动回退 TCP）、自适应压缩与链路整形；实测收敛默认 `connect.tcpDelayMillis=1500`、`connect.quicTimeoutMillis=4000`、`compression.adaptive=true`，并修复了单次回退 TCP 就锁死链路 24 小时不用 QUIC 的记忆缺陷。双方都装时走完整优化链路；客户端可连接未装 AschersLink 的服务器（自动回退），新服务端也可接受未装的旧客户端。请勿再同时放入官方 Keel、独立 NetFix 或 FCC jar。
+- 联机优化：`mods/AschersRequiem-NetFix-1.0.jar` 是自研 coremod，针对 1.7.10 联机（尤其是异地穿透 / FRP / 加速器等高延迟链路）做了四组补丁：开启 TCP_NODELAY（消除小包 40~200ms 粘滞延迟）、读超时 20/30 秒延长到 120 秒、协议帧长 varint 扩为 5 字节（突破单包 2 MiB 上限）、每 tick 收包上限 1000→5000，并兜底把 `fml.readTimeout` 设为 120 秒。小包线上格式与原版一致；双方都装时体验最佳，对端未装也能正常连接。请勿删除。
 - 皮肤修复：`mods/LumySkinPatch-1.0.13.jar` 为纯客户端模组，修复 1.7.10 旧皮肤服务器失效导致的正版无皮肤 / 默认皮肤问题，并支持局域网主机皮肤（外层与纤细手臂受旧协议限制不显示）。
 - 副手与食物：`backhand-1.9.2.jar` 提供 1.7.10 副手（默认 F 键切换主副手）；`Food.Addition-2.4.jar` 提供羊肉等食物（默认关闭草掉小麦、红糖、烤制食物等会破坏开局节奏的选项）；汉化资源包 `AschersRequiem-zh_CN-Patch.zip` 补全 Angelica 设置界面等中文并修复字体测试界面崩溃，默认启用。
 
@@ -50,9 +50,24 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 - 整合包为非商业同好分享；其中各 mod 版权归原作者所有，请勿用于商业用途。
 - 遇到问题或有建议，欢迎提交 Issue。
 
-## 联机网络栈说明（AschersLink）
+---
 
-- **开服与联机**：服务端与客户端使用同一个整合包即可，无需额外安装 Keel、独立 NetFix 或 FCC jar。原版「对局域网开放」面板已扩展端口、最大人数、白名单与在线模式/正版验证设置；进入游戏后可通过网络设置界面（游戏选项与局域网面板入口）的高级页逐项覆盖 AUTO 默认（差值生效，重置恢复 jar 内置 AUTO 默认），也可使用服务端/玩家命令 `/ascherslink status|get|set|reset`（管理权限）。
-- **热生效边界**：`connect.tcpDelayMillis`、`compression.adaptive` 等连接级参数对新连接立即生效；`quic.congestion`（拥塞算法）与 `quic.resumeGraceSeconds`（流恢复宽限）在监听器创建时绑定，服务端改动后需重新开局域网/重启服务端生效。
-- **兼容与共存红线**：不要再把官方 Keel jar、`AschersRequiem-NetFix-1.0.jar`、`fastchunkcodec-1.0.jar` 与 AschersLink 放进同一个 `mods/`。
-- **实验方法、变量控制与数据口径**：详见 `docs/AschersLink_M3实验方法与整合包验收报告_2026-12-31.md`（含弱网模型近似边界、样本量、测量勘误、有效性边界与可复现构建脚本 `scripts/build_ascherslink_release.py`）。
+## AschersLink 定制版（本 fork `CelestNya/aschers-requiem` 维护说明）
+
+> 上面主体内容与上游 `LeHon-HCl/aschers-requiem` 原版 README 保持一致，避免上游更新 README 时产生冲突。本节说明本 fork 的定制版如何分发与构建。
+
+- **定位**：本 fork 是「在官方整合包基础上用 AschersLink 替换原 `AschersRequiem-NetFix-1.0.jar`」的**配方与构建仓**。按上游惯例，约 110 MB 的整合包 zip 属于构建产物，只发布在本 fork 的 [Releases](https://github.com/CelestNya/aschers-requiem/releases)，不提交进 git。
+- **当前候选版**：`v0.4.3-ascherslink`（基于上游 `v0.4.2`，预发布测试包），下载见 Releases 中同名预发布。上游 PR #1 已主动撤回，待本 fork 内整理与审计完成、实测达标后再评估是否向上游提交。
+- **配方文件**：根目录 `pack-recipe.json` 用文本明确记录基座上游 zip 的 SHA-256、移除/加入的模组、模组 jar 的来源 commit 与 SHA-256，以及预期输出 zip 的 SHA-256。
+- **可复现构建**（相同输入逐字节可复现，zip 条目时间戳固定）：
+
+  ```bash
+  python scripts/build_ascherslink_release.py     --base-zip /path/to/aschers-requiem-v0.4.2-cf.zip     --al-jar /path/to/ascherslink-0.1.0+1.7.10-forge.jar     --out-dir ./build/v0.4.3-ascherslink     --out-zip ./build/aschers-requiem-v0.4.3-ascherslink-cf.zip
+  ```
+
+  脚本默认读取根目录 `pack-recipe.json` 并校验基座 zip、AschersLink jar 和输出 zip 的 SHA-256。若你有意升级了输入内容导致输出哈希变化，先用 `--no-verify-output-hash` 构建拿到新哈希，再回填 `pack-recipe.json`。
+- **分支约定**：`main` 为本 fork 定制版配方与文档主线；`upstream` remote 仅用于只读跟踪上游，已在本地配置禁止向 `upstream` 推送（push URL 设为 `DISABLED`）。
+- **文档入口**：
+  - 审计交接与基准勘误（含已撤回结论，优先阅读）：`docs/AschersLink_审计交接与基准勘误_2027-01-01.md`
+  - M3 实验方法与整合包验收报告：`docs/AschersLink_M3实验方法与整合包验收报告_2026-12-31.md`
+  - 构建与复现脚本说明：`scripts/ascherslink_bench/README.md`
