@@ -74,7 +74,7 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
   脚本默认读取根目录 `pack-recipe.json` 并校验基座 zip、AschersLink jar 和输出 zip 的 SHA-256。若你有意升级了输入内容导致输出哈希变化，先用 `--no-verify-output-hash` 构建拿到新哈希，再回填 `pack-recipe.json`。
 - **分支约定**：`main` 为本 fork 定制版配方与文档主线；`upstream` remote 仅用于只读跟踪上游，已在本地配置禁止向 `upstream` 推送（push URL 设为 `DISABLED`）。
 - **文档入口**：
-  - perf 基座恢复与失误勘误（必读）：
+  - perf 基座恢复与失误勘误（必读）：`docs/AschersLink_perf基座恢复说明.md`
   - 审计交接与基准勘误（含已撤回结论，优先阅读）：`docs/AschersLink_审计交接与基准勘误_2027-01-01.md`
   - M3 实验方法与整合包验收报告：`docs/AschersLink_M3实验方法与整合包验收报告_2026-12-31.md`
   - 构建与复现脚本说明：`scripts/ascherslink_bench/README.md`
