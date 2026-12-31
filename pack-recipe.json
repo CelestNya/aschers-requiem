@@ -18,7 +18,9 @@
       "bytes": 1799040,
       "source_repo": "CelestNya/Keel",
       "source_ref": "ascherslink-1.7.10",
-      "source_commit": "55e181bb30755e70281001c52813ae942a42f919"
+      "source_commit": "55e181bb30755e70281001c52813ae942a42f919",
+      "submodule_path": "vendor/AschersLink",
+      "jar_url": null
     }
   ],
   "expected_mod_jar_count": 32,

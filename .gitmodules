@@ -1,0 +1,4 @@
+[submodule "vendor/AschersLink"]
+	path = vendor/AschersLink
+	url = https://github.com/CelestNya/Keel.git
+	branch = ascherslink-1.7.10

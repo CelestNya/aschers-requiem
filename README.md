@@ -71,3 +71,39 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
   - 审计交接与基准勘误（含已撤回结论，优先阅读）：`docs/AschersLink_审计交接与基准勘误_2027-01-01.md`
   - M3 实验方法与整合包验收报告：`docs/AschersLink_M3实验方法与整合包验收报告_2026-12-31.md`
   - 构建与复现脚本说明：`scripts/ascherslink_bench/README.md`
+
+### 仓库关系：主仓 + 子模块（固定模组版本）
+
+本仓库是整合包主仓，通过 git 子模块把模组源码固定在确切 commit 上：
+
+- 子模块路径：`vendor/AschersLink` → `https://github.com/CelestNya/Keel.git`（分支提示 `ascherslink-1.7.10`，真正生效的是钉死的 commit SHA）。
+- **双保险固定版本**：
+  1. 子模块钉死模组**源码 commit**（子模块绝不自动跟随模组分支更新）；
+  2. `pack-recipe.json` 钉死实际装进整合包的 **jar 文件 SHA-256**（以及可选的 `jar_url`）。
+  - 构建脚本强制校验：子模块当前 HEAD 必须等于配方中的 `source_commit`，且打进 zip 的 jar 哈希等于配方中的 `sha256`，任一不符直接拒绝出包。
+- **开发者拉取本仓**：用 `git clone --recursive https://github.com/CelestNya/aschers-requiem.git`；已 clone 的仓库执行一次 `git submodule update --init`。普通玩家只下载 Release 的整合包 zip，无需关心子模块。
+- **升级模组的标准流程（模组更新由整合包主动吸收）**：
+  1. 模组在模组仓开发、验证并 push 到 `CelestNya/Keel`；定版打模组 tag（如 `al-0.2.0`），把测过的正式 jar 传到该 tag 的模组 Release 资产。
+  2. 在本仓内执行 `cd vendor/AschersLink && git fetch origin && git checkout <新模组commit或tag>` 后回到仓库根目录。
+  3. 更新 `pack-recipe.json` 里的 `source_commit`、jar `sha256`（若模组 Release 已上传 jar 则同时填 `jar_url`）和预期的 `target_version` / `expected_output_sha256`。
+  4. 跑 `scripts/build_ascherslink_release.py`（可加 `--no-verify-output-hash` 首次获取新 zip 哈希并回填配方），提交一个独立的“升级模组到 X” commit，打整合包 tag，把构建出的 zip 发到本仓 Release。
+
+### 建 worktree 的规范位置与命令
+
+- **公共 worktree 目录**：统一放在仓库外面的 `D:\Projects\worktrees\` 下，不要把 worktree 建在别的 git 仓库内部，也不要和测试运行目录 `runtime\` 混用。
+- **规则**：同一个分支不能同时被两个 worktree checkout。所以给 worktree 加新功能分支时统一用 `-b feat/<名字>` 新建分支（基于主线最新提交）。
+- **模组仓 worktree**（主工作区在 `D:\Projects\aschers-requiem\keel-fork`，基线 worktree 在 `keel-baseline-wt`）：
+
+  ```bash
+  git -C D:/Projects/aschers-requiem/keel-fork worktree add D:/Projects/worktrees/mod-<名字> -b feat/<名字> ascherslink-1.7.10
+  ```
+
+- **整合包仓 worktree**（主工作区在 `D:\Projects\aschers-requiem\pack-fork`）：
+
+  ```bash
+  git -C D:/Projects/aschers-requiem/pack-fork worktree add D:/Projects/worktrees/pack-<名字> -b feat/<名字> main
+  # 若该 worktree 里需要子模块源码：
+  git -C D:/Projects/worktrees/pack-<名字> submodule update --init
+  ```
+
+- **用完移除**：用 `git -C <主仓路径> worktree remove D:/Projects/worktrees/<目录>` 标准移除（不要直接删文件夹；若已手删，执行一次 `git worktree prune` 清理登记）。

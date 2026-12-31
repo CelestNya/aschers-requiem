@@ -20,8 +20,10 @@ import html
 import json
 import os
 import shutil
+import subprocess
 import tempfile
 import time
+import urllib.request
 import zipfile
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +37,27 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def verify_submodule_head(repo_root, al_entry, skip=False):
+    rel = al_entry.get('submodule_path')
+    expected = al_entry.get('source_commit')
+    if not rel or not expected:
+        return 'not configured in recipe'
+    if skip:
+        return 'skipped by CLI flag'
+    sub_dir = os.path.join(repo_root, rel)
+    if not os.path.exists(os.path.join(sub_dir, '.git')):
+        raise SystemExit(
+            f'Submodule not initialized at {sub_dir}. Run: git submodule update --init '
+            '(or pass --skip-submodule-check for non-git source archives).')
+    r = subprocess.run(['git', '-C', sub_dir, 'rev-parse', 'HEAD'], capture_output=True, text=True)
+    head = (r.stdout or '').strip()
+    if r.returncode != 0 or head.lower() != expected.lower():
+        raise SystemExit(
+            f'Submodule HEAD mismatch at {rel}: HEAD={head or r.stderr.strip()} != recipe source_commit={expected}. '
+            'Bump submodule and pack-recipe.json together so they match, or pass --skip-submodule-check.')
+    return head
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--recipe', default=os.path.join(REPO_ROOT, 'pack-recipe.json'))
@@ -46,6 +69,8 @@ def main():
     ap.add_argument('--version', default=None, help='Override target manifest version')
     ap.add_argument('--no-verify-output-hash', action='store_true',
                     help='Do not fail when output zip SHA-256 differs from recipe expected_output_sha256')
+    ap.add_argument('--skip-submodule-check', action='store_true',
+                    help='Skip verifying submodule HEAD equals recipe source_commit')
     args = ap.parse_args()
 
     with open(args.recipe, encoding='utf-8') as f:
@@ -61,8 +86,17 @@ def main():
     forbidden_substr = tuple(s.lower() for s in recipe['forbidden_mod_substrings'])
     add_mod_name = al_entry['file']
 
+    sub_head_state = verify_submodule_head(REPO_ROOT, al_entry, args.skip_submodule_check)
+
     base_zip = args.base_zip or recipe['base']['zip_name']
-    al_jar = args.al_jar or al_entry['file']
+    if args.al_jar:
+        al_jar = args.al_jar
+    elif al_entry.get('jar_url'):
+        dl_dir = tempfile.mkdtemp(prefix='al_jar_dl_')
+        al_jar = os.path.join(dl_dir, add_mod_name)
+        urllib.request.urlretrieve(al_entry['jar_url'], al_jar)
+    else:
+        al_jar = al_entry['file']
     expected_al_sha = args.expected_al_sha256 or al_entry['sha256']
     out_dir = args.out_dir or os.path.join('./build', version)
     out_zip = args.out_zip or os.path.join('./build', recipe['output_zip_name'])
@@ -154,6 +188,7 @@ def main():
             'matches_recipe_expected_sha256': hash_ok,
             'entries': n_entries, 'mod_jars': len(jars), 'al_jar_sha256': al_sha,
             'base_zip_sha256': base_sha, 'recipe_version': version,
+            'submodule_head_check': sub_head_state,
         }, ensure_ascii=False, indent=2))
         if expected_out_sha and not hash_ok and not args.no_verify_output_hash:
             raise SystemExit(
