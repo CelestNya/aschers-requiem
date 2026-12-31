@@ -23,7 +23,18 @@ public class AlGuiProbe {
     public static volatile String timerRegInfo = "not-registered";
     public static volatile long transformCallsTotal = 0;
 
-    public AlGuiProbe() {}
+    public static volatile String pingRegInfo = "not-tried";
+    private static volatile Thread pingThread;
+
+    public AlGuiProbe() {
+        try {
+            Object cl = Class.forName("net.minecraft.launchwrapper.Launch").getField("classLoader").get(null);
+            cl.getClass().getMethod("registerTransformer", String.class).invoke(cl, "dev.alprobe.AlPingTransformer");
+            pingRegInfo = "ok";
+        } catch (Throwable t) {
+            pingRegInfo = "err:" + t;
+        }
+    }
 
     public static void timerHit(int id, long startNs) {
         long d = System.nanoTime() - startNs;
@@ -333,22 +344,120 @@ public class AlGuiProbe {
             return "OK ret=" + out[0];
         }
         if (cmd.equals("STATE")) return screenInfo();
+        if (cmd.startsWith("KEELCFG ")) {
+            String key = cmd.substring(8).trim();
+            Object settings = Class.forName("dev.keel.legacy.LegacyNetwork").getMethod("settings").invoke(null);
+            java.lang.reflect.Method tm = settings.getClass().getDeclaredMethod("toProperties");
+            tm.setAccessible(true);
+            java.util.Properties p = (java.util.Properties) tm.invoke(settings);
+            return "OK " + p.getProperty(key, "");
+        }
+        if (cmd.equals("LANINFO")) {
+            final String[] out = new String[1];
+            runMain(() -> {
+                try {
+                    Object isrv = mc().getClass().getMethod("func_71401_C").invoke(mc());
+                    if (isrv == null) { out[0] = "OK noserver"; return; }
+                    int port = ((Integer) isrv.getClass().getMethod("func_110455_j").invoke(isrv)).intValue();
+                    boolean online = ((Boolean) isrv.getClass().getMethod("func_71266_T").invoke(isrv)).booleanValue();
+                    out[0] = "OK port=" + port + " online=" + online;
+                } catch (Exception e) { out[0] = "OK err=" + e.getMessage(); }
+            });
+            return out[0];
+        }
+        if (cmd.startsWith("PINGSTART")) {
+            String[] pargs = cmd.substring(9).trim().split("\\s+");
+            final int intervalMs = Integer.parseInt(pargs[0].trim());
+            final String targetUser = pargs.length > 1 ? pargs[1].trim() : "ALTestClient1";
+            AlPingTracker.running = false;
+            if (pingThread != null) { try { pingThread.join(800); } catch (InterruptedException ignored) {} }
+            final Object[] holder = new Object[3];
+            runMain(() -> {
+                try {
+                    Object srv = Class.forName("net.minecraft.server.MinecraftServer").getMethod("func_71276_C").invoke(null);
+                    Object scm = srv.getClass().getMethod("func_71203_ab").invoke(srv);
+                    Object sp = scm.getClass().getMethod("func_152612_a", String.class).invoke(scm, targetUser);
+                    if (sp == null) return;
+                    Object nh = field(sp, "field_71135_a").get(sp);
+                    Object nm = nh.getClass().getField("field_147371_a").get(nh);
+                    java.lang.reflect.Method sendM = nm.getClass().getMethod("func_150725_a",
+                            Class.forName("net.minecraft.network.Packet"), io.netty.util.concurrent.GenericFutureListener[].class);
+                    holder[0] = nm;
+                    holder[1] = sendM;
+                } catch (Throwable t) {
+                    holder[2] = t.toString();
+                }
+            });
+            if (holder[0] == null || holder[1] == null) return "ERR ping target missing " + holder[2];
+            final Object nmObj = holder[0];
+            final java.lang.reflect.Method sendM = (java.lang.reflect.Method) holder[1];
+            AlPingTracker.reset();
+            AlPingTracker.running = true;
+            pingThread = new Thread(() -> {
+                int seq = 0;
+                while (AlPingTracker.running) {
+                    try {
+                        int id = -1000000 - (seq++ % 900000);
+                        AlPingTracker.SENT.put(Integer.valueOf(id), System.nanoTime());
+                        AlPingTracker.sentCount++;
+                        Object pkt = Class.forName("net.minecraft.network.play.server.S00PacketKeepAlive")
+                                .getConstructor(int.class).newInstance(Integer.valueOf(id));
+                        sendM.invoke(nmObj, pkt, new io.netty.util.concurrent.GenericFutureListener[0]);
+                    } catch (Throwable ignored) {}
+                    try { Thread.sleep(intervalMs); } catch (InterruptedException e) { break; }
+                }
+            }, "al-ping-sender");
+            pingThread.setDaemon(true);
+            pingThread.start();
+            return "OK started reg=" + pingRegInfo;
+        }
+        if (cmd.equals("PINGSTOP")) {
+            AlPingTracker.running = false;
+            if (pingThread != null) { try { pingThread.join(1200); } catch (InterruptedException ignored) {} pingThread = null; }
+            try { Thread.sleep(250); } catch (InterruptedException ignored) {}
+            return "OK " + AlPingTracker.summary();
+        }
         if (cmd.equals("QSTATS")) {
             final String[] out = new String[1];
             runMain(() -> {
                 try {
-                    Object ch = Class.forName("dev.ascherslink.legacy.AschersLink")
-                            .getMethod("primaryClientChannel").invoke(null);
-                    if (ch == null) { out[0] = "none"; return; }
                     Class<?> cmCls = Class.forName("dev.keel.netty.ConnectionMetrics");
-                    Object m = cmCls.getMethod("of", Class.forName("io.netty.channel.Channel")).invoke(null, ch);
-                    if (m == null) { out[0] = "nometrics"; return; }
+                    Object m = null;
+                    try {
+                        Field cf = Class.forName("dev.keel.legacy.StreamTotals").getDeclaredField("client");
+                        cf.setAccessible(true);
+                        m = cf.get(null);
+                    } catch (Throwable ignored) {}
+                    if (m == null) {
+                        try {
+                            Object ch = Class.forName("dev.ascherslink.legacy.AschersLink")
+                                    .getMethod("primaryClientChannel").invoke(null);
+                            if (ch != null) m = cmCls.getMethod("of", Class.forName("io.netty.channel.Channel")).invoke(null, ch);
+                        } catch (Throwable ignored) {}
+                    }
+                    if (m == null) {
+                        Object nmObj = findClientNetworkManager();
+                        if (nmObj != null) {
+                            for (Class<?> c = nmObj.getClass(); c != null && m == null; c = c.getSuperclass()) {
+                                for (Field f : c.getDeclaredFields()) {
+                                    if (f.getType().getName().equals("io.netty.channel.Channel")) {
+                                        f.setAccessible(true);
+                                        Object v = f.get(nmObj);
+                                        if (v != null) m = cmCls.getMethod("of", Class.forName("io.netty.channel.Channel")).invoke(null, v);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (m == null) { out[0] = "none"; return; }
                     StringBuilder sb = new StringBuilder();
                     sb.append("transport=").append(String.valueOf(cmCls.getMethod("transport").invoke(m)).replace(' ', '_'));
                     sb.append(" optimized=").append(cmCls.getMethod("optimized").invoke(m));
                     sb.append(" firstChunkMs=").append(cmCls.getMethod("firstChunkMillis").invoke(m));
                     sb.append(" streamRx=").append(cmCls.getMethod("streamBytesReceived").invoke(m));
                     sb.append(" vanillaRx=").append(cmCls.getMethod("vanillaBytesReceived").invoke(m));
+                    sb.append(" streamTx=").append(cmCls.getMethod("streamBytesSent").invoke(m));
+                    sb.append(" vanillaTx=").append(cmCls.getMethod("vanillaBytesSent").invoke(m));
                     long chunkPkts = 0, chunkBytes = 0;
                     for (Object pc : (java.util.List<?>) cmCls.getMethod("packets").invoke(m)) {
                         String t = String.valueOf(pc.getClass().getMethod("type").invoke(pc));
@@ -456,6 +565,65 @@ public class AlGuiProbe {
             });
             Thread.sleep(150);
             return "OK";
+        }
+        if (cmd.startsWith("LOADLIST ")) {
+            String[] parts = cmd.substring(9).trim().split(" ", 3);
+            final int tx = Integer.parseInt(parts[0]), tz = Integer.parseInt(parts[1]);
+            final java.util.List<int[]> offs = new java.util.ArrayList<int[]>();
+            if (parts.length >= 3 && !parts[2].isEmpty()) {
+                for (String tok : parts[2].split(",")) {
+                    String[] xy = tok.split(":");
+                    offs.add(new int[]{Integer.parseInt(xy[0]), Integer.parseInt(xy[1])});
+                }
+            }
+            final int[] out = new int[2];
+            runMain(() -> {
+                try {
+                    net.minecraft.client.Minecraft mc = mc();
+                    if (mc.field_71441_e == null) { out[0] = -1; out[1] = offs.size(); return; }
+                    Field pf = Class.forName("net.minecraft.world.World").getDeclaredField("field_73020_y");
+                    pf.setAccessible(true);
+                    Object cpc = pf.get(mc.field_71441_e);
+                    Method m = cpc.getClass().getMethod("func_73154_d", int.class, int.class);
+                    m.setAccessible(true);
+                    int loaded = 0;
+                    for (int[] o : offs) {
+                        Object c = m.invoke(cpc, tx + o[0], tz + o[1]);
+                        if (c != null && !c.getClass().getName().contains("EmptyChunk")) loaded++;
+                    }
+                    out[0] = loaded;
+                    out[1] = offs.size();
+                } catch (Throwable t) { out[0] = -2; out[1] = offs.size(); }
+            });
+            return "OK done=" + out[0] + " of=" + out[1];
+        }
+        if (cmd.startsWith("LOAD249 ")) {
+            String[] pp = cmd.substring(8).trim().split("\\s+");
+            final int tx = Integer.parseInt(pp[0]), tz = Integer.parseInt(pp[1]);
+            final int[] out = new int[4];
+            runMain(() -> {
+                try {
+                    net.minecraft.client.Minecraft mc = mc();
+                    if (mc.field_71441_e == null) { out[0] = -1; return; }
+                    Field pf = Class.forName("net.minecraft.world.World").getDeclaredField("field_73020_y");
+                    pf.setAccessible(true);
+                    Object cpc = pf.get(mc.field_71441_e);
+                    Method m = cpc.getClass().getMethod("func_73154_d", int.class, int.class);
+                    m.setAccessible(true);
+                    java.util.List<int[]> offs = offs249();
+                    int loaded = 0;
+                    for (int[] o : offs) {
+                        Object c = m.invoke(cpc, tx + o[0], tz + o[1]);
+                        if (c != null && !c.getClass().getName().contains("EmptyChunk")) loaded++;
+                    }
+                    out[0] = loaded;
+                    out[1] = offs.size();
+                } catch (Throwable t) { out[0] = -2; }
+            });
+            return "OK done=" + out[0] + " of=" + out[1];
+        }
+        if (cmd.equals("CHPIPE")) {
+            return chPipe();
         }
         if (cmd.equals("SQUEUE")) {
             final int[] qn = {-1};
@@ -644,6 +812,33 @@ public class AlGuiProbe {
             });
             return "OK vd=" + out[0];
         }
+        if (cmd.startsWith("LOADEDR ")) {
+            final int rad = Integer.parseInt(cmd.substring(8).trim());
+            final int[] out = new int[2];
+            runMain(() -> {
+                try {
+                    net.minecraft.client.Minecraft mc = mc();
+                    if (mc.field_71441_e == null || mc.field_71439_g == null) { out[0] = -1; return; }
+                    int pcx = (int) Math.floor(mc.field_71439_g.field_70165_t) >> 4;
+                    int pcz = (int) Math.floor(mc.field_71439_g.field_70161_v) >> 4;
+                    java.lang.reflect.Field pf = Class.forName("net.minecraft.world.World").getDeclaredField("field_73020_y");
+                    pf.setAccessible(true);
+                    Object cpc = pf.get(mc.field_71441_e);
+                    java.lang.reflect.Method m = cpc.getClass().getMethod("func_73154_d", int.class, int.class);
+                    m.setAccessible(true);
+                    int loaded = 0;
+                    for (int dx = -rad; dx <= rad; dx++) {
+                        for (int dz = -rad; dz <= rad; dz++) {
+                            Object ch = m.invoke(cpc, pcx + dx, pcz + dz);
+                            if (ch != null && !ch.getClass().getName().equals("net.minecraft.world.chunk.EmptyChunk")) loaded++;
+                        }
+                    }
+                    out[0] = loaded;
+                } catch (Throwable t) { out[0] = -2; }
+            });
+            int want = (2 * rad + 1) * (2 * rad + 1);
+            return "OK loaded=" + out[0] + " of=" + want;
+        }
         if (cmd.equals("LOADED25")) {
             final int[] out = new int[2];
             runMain(() -> {
@@ -811,6 +1006,21 @@ public class AlGuiProbe {
     }
 
     private void closeAllClientChannels() {
+        // Close the actual Keel transport channel + QuicChannel bound to current client metrics (works on baseline Keel too).
+        try {
+            Field cf = Class.forName("dev.keel.legacy.StreamTotals").getDeclaredField("client");
+            cf.setAccessible(true);
+            Object m = cf.get(null);
+            if (m != null) {
+                Field f = m.getClass().getDeclaredField("channel");
+                f.setAccessible(true);
+                Object ch = f.get(m);
+                if (ch instanceof io.netty.channel.Channel) ((io.netty.channel.Channel) ch).close();
+                Object q = m.getClass().getMethod("quic").invoke(m);
+                if (q instanceof io.netty.channel.Channel) ((io.netty.channel.Channel) q).close();
+                else if (q != null) { try { q.getClass().getMethod("close").invoke(q); } catch (Throwable ignored) {} }
+            }
+        } catch (Throwable ignored) {}
         try {
             Class.forName("dev.ascherslink.legacy.hook.AutoReconnect")
                     .getMethod("markUserCancel").invoke(null);
@@ -847,6 +1057,32 @@ public class AlGuiProbe {
         mc().func_147108_a(null);
     }
 
+    private Object findClientNetworkManager() {
+        try {
+            Object nm = field(mc(), "field_71453_ak").get(mc());
+            if (nm != null) return nm;
+            Object player = mc().field_71439_g;
+            if (player == null) return null;
+            for (Class<?> c = player.getClass(); c != null; c = c.getSuperclass()) {
+                for (Field ff : c.getDeclaredFields()) {
+                    ff.setAccessible(true);
+                    Object v = ff.get(player);
+                    if (v != null && v.getClass().getName().startsWith("net.minecraft.network.NetHandlerPlayClient")) {
+                        for (Class<?> c2 = v.getClass(); c2 != null; c2 = c2.getSuperclass()) {
+                            for (Field f2 : c2.getDeclaredFields()) {
+                                if (f2.getType().getName().equals("net.minecraft.network.NetworkManager")) {
+                                    f2.setAccessible(true);
+                                    return f2.get(v);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return null;
+    }
+
     private void setFlyMain() throws Exception {
         runMain(() -> {
             try {
@@ -867,6 +1103,149 @@ public class AlGuiProbe {
                 }
             } catch (Exception e) { throw new RuntimeException(e); }
         });
+    }
+
+    private static final java.util.concurrent.atomic.AtomicLong SRV_OUT_S26 = new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicLong SRV_OUT_S21 = new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicLong SRV_OUT_ALL = new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicLong CLI_IN_S26 = new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicLong CLI_IN_S21 = new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicLong CLI_IN_ALL = new java.util.concurrent.atomic.AtomicLong();
+
+    private static boolean isS26(Object m) {
+        if (m == null) return false;
+        String n = m.getClass().getName();
+        return n.equals("gz") || n.endsWith(".gz") || n.endsWith("S26PacketMapChunkBulk");
+    }
+    private static boolean isS21(Object m) {
+        if (m == null) return false;
+        String n = m.getClass().getName();
+        return n.equals("gx") || n.endsWith(".gx") || n.endsWith("S21PacketChunkData");
+    }
+    private static Object findFieldByType(Object obj, Class<?> type) throws Exception {
+        Class<?> c = obj.getClass();
+        while (c != null) {
+            for (Field f : c.getDeclaredFields()) {
+                if (type.isAssignableFrom(f.getType())) {
+                    f.setAccessible(true);
+                    Object v = f.get(obj);
+                    if (v != null) return v;
+                }
+            }
+            c = c.getSuperclass();
+        }
+        return null;
+    }
+    private static io.netty.channel.Channel nettyChannelOfNm(Object nm) throws Exception {
+        return (io.netty.channel.Channel) findFieldByType(nm, io.netty.channel.Channel.class);
+    }
+    private static void installSrvOutHook(io.netty.channel.Channel ch) {
+        if (ch == null || ch.pipeline().get("alSrvOutCnt") != null) return;
+        ch.pipeline().addFirst("alSrvOutCnt", new io.netty.channel.ChannelOutboundHandlerAdapter() {
+            @Override public void write(io.netty.channel.ChannelHandlerContext ctx, Object msg, io.netty.channel.ChannelPromise p) throws Exception {
+                SRV_OUT_ALL.incrementAndGet();
+                if (isS26(msg)) SRV_OUT_S26.incrementAndGet();
+                else if (isS21(msg)) SRV_OUT_S21.incrementAndGet();
+                super.write(ctx, msg, p);
+            }
+        });
+    }
+    private static void installCliInHook(io.netty.channel.Channel ch, Object nm) {
+        if (ch == null) return;
+        if (ch.pipeline().get("alCliInCnt") != null) return;
+        String before = null;
+        for (java.util.Map.Entry<String, io.netty.channel.ChannelHandler> en : ch.pipeline()) {
+            if (en.getValue() != null && en.getValue().getClass().getName().contains("NetworkManager")) {
+                before = en.getKey(); break;
+            }
+        }
+        io.netty.channel.ChannelInboundHandlerAdapter h = new io.netty.channel.ChannelInboundHandlerAdapter() {
+            @Override public void channelRead(io.netty.channel.ChannelHandlerContext ctx, Object msg) throws Exception {
+                CLI_IN_ALL.incrementAndGet();
+                if (isS26(msg)) CLI_IN_S26.incrementAndGet();
+                else if (isS21(msg)) CLI_IN_S21.incrementAndGet();
+                super.channelRead(ctx, msg);
+            }
+        };
+        if (before != null) ch.pipeline().addBefore(before, "alCliInCnt", h);
+        else ch.pipeline().addLast("alCliInCnt", h);
+    }
+    private static java.util.List<int[]> offs249() {
+        java.util.List<int[]> all = new java.util.ArrayList<int[]>();
+        for (int dx = -8; dx <= 8; dx++) for (int dz = -8; dz <= 8; dz++) all.add(new int[]{dx, dz});
+        java.util.Collections.sort(all, new java.util.Comparator<int[]>() {
+            public int compare(int[] a, int[] b) {
+                int da = a[0] * a[0] + a[1] * a[1], db = b[0] * b[0] + b[1] * b[1];
+                if (da != db) return da - db;
+                if (a[0] != b[0]) return a[0] - b[0];
+                return a[1] - b[1];
+            }
+        });
+        return all.subList(0, 249);
+    }
+
+    private static io.netty.channel.Channel channelOfNm(net.minecraft.network.NetworkManager nm) throws Exception {
+        if (nm == null) return null;
+        Field f = net.minecraft.network.NetworkManager.class.getDeclaredField("field_150746_k");
+        f.setAccessible(true);
+        return (io.netty.channel.Channel) f.get(nm);
+    }
+
+    private String chPipe() throws Exception {
+        StringBuilder sb = new StringBuilder("OK ");
+        try {
+            net.minecraft.server.MinecraftServer srv = net.minecraft.server.MinecraftServer.func_71276_C();
+            if (srv != null) {
+                net.minecraft.entity.player.EntityPlayerMP sp = srv.func_71203_ab().func_152612_a("ALTestClient1");
+                if (sp == null) {
+                    sb.append("srvOnline=0 sq=-1 srvOutS26=-1 srvOutS21=-1 srvOutAll=-1 srvCx=-1 srvCz=-1 ");
+                } else {
+                    int pcx = (int) Math.floor(sp.field_70165_t) >> 4;
+                    int pcz = (int) Math.floor(sp.field_70161_v) >> 4;
+                    int qn = sp.field_71129_f != null ? sp.field_71129_f.size() : -1;
+                    net.minecraft.network.NetworkManager nm = sp.field_71135_a != null ? sp.field_71135_a.field_147371_a : null;
+                    io.netty.channel.Channel ch = channelOfNm(nm);
+                    installSrvOutHook(ch);
+                    int hk = ch != null && ch.pipeline().get("alSrvOutCnt") != null ? 1 : 0;
+                    sb.append("srvOnline=1 srvCx=").append(pcx).append(" srvCz=").append(pcz).append(" sq=").append(qn)
+                      .append(" srvHook=").append(hk)
+                      .append(" srvOutAll=").append(SRV_OUT_ALL.get())
+                      .append(" srvOutS26=").append(SRV_OUT_S26.get())
+                      .append(" srvOutS21=").append(SRV_OUT_S21.get()).append(' ');
+                }
+            }
+        } catch (Throwable t) {
+            sb.append("srvErr=").append(t.getClass().getSimpleName()).append(' ');
+        }
+        final String[] cOut = {"world=-9"};
+        runMain(() -> {
+            try {
+                net.minecraft.client.Minecraft mc = mc();
+                if (mc.field_71441_e == null || mc.field_71439_g == null) { cOut[0] = "world=0 loaded=-1 cliCx=-1 cliCz=-1 cliInS26=-1 cliInS21=-1 cliInAll=-1 cliHook=0"; return; }
+                int pcx = (int) Math.floor(mc.field_71439_g.field_70165_t) >> 4;
+                int pcz = (int) Math.floor(mc.field_71439_g.field_70161_v) >> 4;
+                net.minecraft.network.NetworkManager nm = mc.func_147114_u().func_147298_b();
+                io.netty.channel.Channel ch = channelOfNm(nm);
+                installCliInHook(ch, nm);
+                int hk = ch != null && ch.pipeline().get("alCliInCnt") != null ? 1 : 0;
+                Field pf = Class.forName("net.minecraft.world.World").getDeclaredField("field_73020_y");
+                pf.setAccessible(true);
+                Object cpc = pf.get(mc.field_71441_e);
+                Method m = cpc.getClass().getMethod("func_73154_d", int.class, int.class);
+                m.setAccessible(true);
+                int loaded = 0;
+                for (int dx = -5; dx <= 5; dx++) for (int dz = -5; dz <= 5; dz++) {
+                    Object c = m.invoke(cpc, pcx + dx, pcz + dz);
+                    if (c != null && !c.getClass().getName().contains("EmptyChunk")) loaded++;
+                }
+                cOut[0] = "world=1 cliCx=" + pcx + " cliCz=" + pcz + " loaded=" + loaded + " cliHook=" + hk
+                        + " cliInAll=" + CLI_IN_ALL.get() + " cliInS26=" + CLI_IN_S26.get() + " cliInS21=" + CLI_IN_S21.get();
+            } catch (Throwable t) {
+                cOut[0] = "cliErr=" + t.getClass().getSimpleName();
+            }
+        });
+        sb.append(cOut[0]);
+        return sb.toString();
     }
 
     private Minecraft mc() { return Minecraft.func_71410_x(); }

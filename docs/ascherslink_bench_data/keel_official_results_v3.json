@@ -1,0 +1,971 @@
+{
+  "started_at": "2026-12-31 23:36:26",
+  "groups": {
+    "vanilla": {
+      "vd_set": "OK vd=11",
+      "partA": {
+        "c1": {
+          "keel_cfg": {
+            "connect.tcpDelayMillis": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.NullPointerException: null",
+            "connect.quicTimeoutMillis": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork",
+            "compression.adaptive": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork",
+            "chunkCache.enabled": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork"
+          },
+          "first": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 7.906,
+            "load_s": 0.25,
+            "connect_to_done_s": 8.156,
+            "ping": {
+              "sent": 7,
+              "recv": 7,
+              "th": 1,
+              "p50": 109.5,
+              "p95": 134.8,
+              "mean": 108.2,
+              "max": 134.8
+            },
+            "transport": "Vanilla_TCP",
+            "stream_rx": null,
+            "stream_tx": null,
+            "vanilla_rx": null,
+            "vanilla_tx": null,
+            "qs_raw": "ERR java.lang.RuntimeException: java.lang.ClassNotFoundException: dev.keel.netty.ConnectionMetrics | ROOT=java.lang.NullPointerException: null",
+            "load_win_down_wire_mib": 0.0039,
+            "load_win_up_wire_mib": 0.0,
+            "conn_down_wire_mib": 1.1318,
+            "conn_up_wire_mib": 0.0018,
+            "conn_down_tcp_stream_mib": 1.1318,
+            "conn_up_tcp_stream_mib": 0.0018,
+            "leave_ok": false,
+            "leave_s": 16.13
+          },
+          "return": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 1.976,
+            "load_s": 2.066,
+            "connect_to_done_s": 4.042,
+            "ping": {
+              "sent": 25,
+              "recv": 25,
+              "th": 1,
+              "p50": 204.8,
+              "p95": 298.9,
+              "mean": 215.7,
+              "max": 308.0
+            },
+            "transport": "Vanilla_TCP",
+            "stream_rx": null,
+            "stream_tx": null,
+            "vanilla_rx": null,
+            "vanilla_tx": null,
+            "qs_raw": "ERR java.lang.RuntimeException: java.lang.ClassNotFoundException: dev.keel.netty.ConnectionMetrics | ROOT=java.lang.ClassNotFoundException: dev.keel.netty.ConnectionMetrics",
+            "load_win_down_wire_mib": 0.4969,
+            "load_win_up_wire_mib": 0.0005,
+            "conn_down_wire_mib": 0.9945,
+            "conn_up_wire_mib": 0.0022,
+            "conn_down_tcp_stream_mib": 0.9945,
+            "conn_up_tcp_stream_mib": 0.0022,
+            "leave_ok": false,
+            "leave_s": 16.2
+          }
+        },
+        "c2": {
+          "keel_cfg": {
+            "connect.tcpDelayMillis": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.NullPointerException: null",
+            "connect.quicTimeoutMillis": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork",
+            "compression.adaptive": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork",
+            "chunkCache.enabled": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork"
+          },
+          "first": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 7.194,
+            "load_s": 0.173,
+            "connect_to_done_s": 7.368,
+            "ping": {
+              "sent": 6,
+              "recv": 6,
+              "th": 1,
+              "p50": 114.5,
+              "p95": 195.2,
+              "mean": 130.1,
+              "max": 195.2
+            },
+            "transport": "Vanilla_TCP",
+            "stream_rx": null,
+            "stream_tx": null,
+            "vanilla_rx": null,
+            "vanilla_tx": null,
+            "qs_raw": "ERR java.lang.RuntimeException: java.lang.ClassNotFoundException: dev.keel.netty.ConnectionMetrics | ROOT=java.lang.NullPointerException: null",
+            "load_win_down_wire_mib": 0.001,
+            "load_win_up_wire_mib": 0.0,
+            "conn_down_wire_mib": 1.1147,
+            "conn_up_wire_mib": 0.0018,
+            "conn_down_tcp_stream_mib": 1.1147,
+            "conn_up_tcp_stream_mib": 0.0018,
+            "leave_ok": false,
+            "leave_s": 16.23
+          },
+          "return": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 1.884,
+            "load_s": 2.299,
+            "connect_to_done_s": 4.182,
+            "ping": {
+              "sent": 27,
+              "recv": 27,
+              "th": 1,
+              "p50": 243.5,
+              "p95": 350.0,
+              "mean": 244.9,
+              "max": 369.2
+            },
+            "transport": "Vanilla_TCP",
+            "stream_rx": null,
+            "stream_tx": null,
+            "vanilla_rx": null,
+            "vanilla_tx": null,
+            "qs_raw": "ERR java.lang.RuntimeException: java.lang.ClassNotFoundException: dev.keel.netty.ConnectionMetrics | ROOT=java.lang.ClassNotFoundException: dev.keel.netty.ConnectionMetrics",
+            "load_win_down_wire_mib": 0.5132,
+            "load_win_up_wire_mib": 0.0005,
+            "conn_down_wire_mib": 1.0023,
+            "conn_up_wire_mib": 0.0022,
+            "conn_down_tcp_stream_mib": 1.0023,
+            "conn_up_tcp_stream_mib": 0.0022,
+            "leave_ok": false,
+            "leave_s": 16.08
+          }
+        },
+        "c3": {
+          "keel_cfg": {
+            "connect.tcpDelayMillis": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.NullPointerException: null",
+            "connect.quicTimeoutMillis": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork",
+            "compression.adaptive": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork",
+            "chunkCache.enabled": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork"
+          },
+          "first": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 7.229,
+            "load_s": 0.23,
+            "connect_to_done_s": 7.459,
+            "ping": {
+              "sent": 7,
+              "recv": 7,
+              "th": 1,
+              "p50": 132.2,
+              "p95": 177.2,
+              "mean": 129.4,
+              "max": 177.2
+            },
+            "transport": "Vanilla_TCP",
+            "stream_rx": null,
+            "stream_tx": null,
+            "vanilla_rx": null,
+            "vanilla_tx": null,
+            "qs_raw": "ERR java.lang.RuntimeException: java.lang.ClassNotFoundException: dev.keel.netty.ConnectionMetrics | ROOT=java.lang.NullPointerException: null",
+            "load_win_down_wire_mib": 0.0016,
+            "load_win_up_wire_mib": 0.0,
+            "conn_down_wire_mib": 1.0985,
+            "conn_up_wire_mib": 0.0018,
+            "conn_down_tcp_stream_mib": 1.0985,
+            "conn_up_tcp_stream_mib": 0.0018,
+            "leave_ok": false,
+            "leave_s": 16.06
+          },
+          "return": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 1.917,
+            "load_s": 2.421,
+            "connect_to_done_s": 4.338,
+            "ping": {
+              "sent": 28,
+              "recv": 28,
+              "th": 1,
+              "p50": 157.1,
+              "p95": 224.9,
+              "mean": 160.4,
+              "max": 233.8
+            },
+            "transport": "Vanilla_TCP",
+            "stream_rx": null,
+            "stream_tx": null,
+            "vanilla_rx": null,
+            "vanilla_tx": null,
+            "qs_raw": "ERR java.lang.RuntimeException: java.lang.ClassNotFoundException: dev.keel.netty.ConnectionMetrics | ROOT=java.lang.ClassNotFoundException: dev.keel.netty.ConnectionMetrics",
+            "load_win_down_wire_mib": 0.5705,
+            "load_win_up_wire_mib": 0.0005,
+            "conn_down_wire_mib": 1.0354,
+            "conn_up_wire_mib": 0.0022,
+            "conn_down_tcp_stream_mib": 1.0354,
+            "conn_up_tcp_stream_mib": 0.0022,
+            "leave_ok": false,
+            "leave_s": 16.19
+          }
+        }
+      },
+      "partB": [
+        {
+          "n": 1,
+          "center": [
+            -8,
+            216
+          ],
+          "target_chunk": [
+            -1,
+            13
+          ],
+          "all_joined": true,
+          "done_count": 1,
+          "of_n": 1,
+          "load_wall_to_all_s": 2.582,
+          "per_client_t_s": {
+            "1": 2.582
+          },
+          "done_map_end": {
+            "1": 249
+          },
+          "load_total_down_mib": 0.9637,
+          "load_total_up_mib": 0.0019,
+          "load_per_client_mib": 0.9637,
+          "load_total_mbps": 3.137,
+          "load_per_client_mbps": 3.137,
+          "steady10s_per_client_down_kibs": 74.87,
+          "steady10s_per_client_up_kibs": 0.1,
+          "steady10s_total_down_kibs": 74.87,
+          "leave_ok": false
+        },
+        {
+          "n": 2,
+          "center": [
+            -248,
+            -8
+          ],
+          "target_chunk": [
+            -16,
+            -1
+          ],
+          "all_joined": true,
+          "done_count": 2,
+          "of_n": 2,
+          "load_wall_to_all_s": 2.987,
+          "per_client_t_s": {
+            "2": 2.872,
+            "1": 2.987
+          },
+          "done_map_end": {
+            "1": 249,
+            "2": 249
+          },
+          "load_total_down_mib": 2.2293,
+          "load_total_up_mib": 0.0042,
+          "load_per_client_mib": 1.1147,
+          "load_total_mbps": 6.273,
+          "load_per_client_mbps": 3.137,
+          "steady10s_per_client_down_kibs": 60.02,
+          "steady10s_per_client_up_kibs": 0.28,
+          "steady10s_total_down_kibs": 120.03,
+          "leave_ok": false
+        },
+        {
+          "n": 3,
+          "center": [
+            168,
+            88
+          ],
+          "target_chunk": [
+            10,
+            5
+          ],
+          "all_joined": true,
+          "done_count": 3,
+          "of_n": 3,
+          "load_wall_to_all_s": 2.732,
+          "per_client_t_s": {
+            "3": 2.482,
+            "2": 2.67,
+            "1": 2.732
+          },
+          "done_map_end": {
+            "1": 249,
+            "2": 249,
+            "3": 249
+          },
+          "load_total_down_mib": 2.2877,
+          "load_total_up_mib": 0.0065,
+          "load_per_client_mib": 0.7626,
+          "load_total_mbps": 7.043,
+          "load_per_client_mbps": 2.348,
+          "steady10s_per_client_down_kibs": 55.81,
+          "steady10s_per_client_up_kibs": 0.26,
+          "steady10s_total_down_kibs": 167.44,
+          "leave_ok": false
+        }
+      ],
+      "cfg_host": {
+        "connect.tcpDelayMillis": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.NullPointerException: null",
+        "connect.quicTimeoutMillis": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork",
+        "compression.adaptive": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork",
+        "chunkCache.enabled": "ERR java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork | ROOT=java.lang.ClassNotFoundException: dev.keel.legacy.LegacyNetwork"
+      }
+    },
+    "keel": {
+      "vd_set": "OK vd=11",
+      "partA": {
+        "c1": {
+          "keel_cfg": {
+            "connect.tcpDelayMillis": "250",
+            "connect.quicTimeoutMillis": "1500",
+            "compression.adaptive": "false",
+            "chunkCache.enabled": "true"
+          },
+          "first": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 6.059,
+            "load_s": 0.235,
+            "connect_to_done_s": 6.295,
+            "ping": {
+              "sent": 7,
+              "recv": 7,
+              "th": 1,
+              "p50": 95.8,
+              "p95": 180.9,
+              "mean": 106.1,
+              "max": 180.9
+            },
+            "transport": "QUIC",
+            "stream_rx": 986259,
+            "stream_tx": 1423,
+            "vanilla_rx": 1181238,
+            "vanilla_tx": 1953,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.0351,
+            "load_win_up_wire_mib": 0.001,
+            "conn_down_wire_mib": 0.9888,
+            "conn_up_wire_mib": 0.0277,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.23
+          },
+          "return": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 1.661,
+            "load_s": 2.395,
+            "connect_to_done_s": 4.056,
+            "ping": {
+              "sent": 28,
+              "recv": 28,
+              "th": 1,
+              "p50": 157.7,
+              "p95": 245.8,
+              "mean": 172.1,
+              "max": 246.7
+            },
+            "transport": "QUIC",
+            "stream_rx": 877450,
+            "stream_tx": 1574,
+            "vanilla_rx": 1053481,
+            "vanilla_tx": 2322,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.5636,
+            "load_win_up_wire_mib": 0.0111,
+            "conn_down_wire_mib": 0.9097,
+            "conn_up_wire_mib": 0.0244,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.23
+          }
+        },
+        "c2": {
+          "keel_cfg": {
+            "connect.tcpDelayMillis": "250",
+            "connect.quicTimeoutMillis": "1500",
+            "compression.adaptive": "false",
+            "chunkCache.enabled": "true"
+          },
+          "first": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 5.88,
+            "load_s": 0.121,
+            "connect_to_done_s": 6.001,
+            "ping": {
+              "sent": 5,
+              "recv": 5,
+              "th": 1,
+              "p50": 86.8,
+              "p95": 100.9,
+              "mean": 91.4,
+              "max": 100.9
+            },
+            "transport": "QUIC",
+            "stream_rx": 961707,
+            "stream_tx": 1417,
+            "vanilla_rx": 1140049,
+            "vanilla_tx": 1932,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.0003,
+            "load_win_up_wire_mib": 0.0001,
+            "conn_down_wire_mib": 0.9586,
+            "conn_up_wire_mib": 0.0246,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.25
+          },
+          "return": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 1.783,
+            "load_s": 2.145,
+            "connect_to_done_s": 3.928,
+            "ping": {
+              "sent": 25,
+              "recv": 25,
+              "th": 1,
+              "p50": 118.9,
+              "p95": 233.0,
+              "mean": 144.4,
+              "max": 267.0
+            },
+            "transport": "QUIC",
+            "stream_rx": 791131,
+            "stream_tx": 1556,
+            "vanilla_rx": 959804,
+            "vanilla_tx": 2254,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.4864,
+            "load_win_up_wire_mib": 0.0095,
+            "conn_down_wire_mib": 0.8177,
+            "conn_up_wire_mib": 0.0226,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.22
+          }
+        },
+        "c3": {
+          "keel_cfg": {
+            "connect.tcpDelayMillis": "250",
+            "connect.quicTimeoutMillis": "1500",
+            "compression.adaptive": "false",
+            "chunkCache.enabled": "true"
+          },
+          "first": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 5.735,
+            "load_s": 0.131,
+            "connect_to_done_s": 5.866,
+            "ping": {
+              "sent": 5,
+              "recv": 5,
+              "th": 1,
+              "p50": 91.5,
+              "p95": 99.5,
+              "mean": 93.0,
+              "max": 99.5
+            },
+            "transport": "QUIC",
+            "stream_rx": 1050404,
+            "stream_tx": 1409,
+            "vanilla_rx": 1232999,
+            "vanilla_tx": 1920,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.0067,
+            "load_win_up_wire_mib": 0.0002,
+            "conn_down_wire_mib": 1.046,
+            "conn_up_wire_mib": 0.0257,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.24
+          },
+          "return": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 1.619,
+            "load_s": 2.694,
+            "connect_to_done_s": 4.312,
+            "ping": {
+              "sent": 31,
+              "recv": 31,
+              "th": 1,
+              "p50": 181.4,
+              "p95": 293.0,
+              "mean": 195.1,
+              "max": 302.3
+            },
+            "transport": "QUIC",
+            "stream_rx": 979313,
+            "stream_tx": 1589,
+            "vanilla_rx": 1175205,
+            "vanilla_tx": 2358,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.6427,
+            "load_win_up_wire_mib": 0.0115,
+            "conn_down_wire_mib": 1.0132,
+            "conn_up_wire_mib": 0.0249,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.26
+          }
+        }
+      },
+      "partB": [
+        {
+          "n": 1,
+          "center": [
+            -8,
+            216
+          ],
+          "target_chunk": [
+            -1,
+            13
+          ],
+          "all_joined": true,
+          "done_count": 1,
+          "of_n": 1,
+          "load_wall_to_all_s": 2.576,
+          "per_client_t_s": {
+            "1": 2.576
+          },
+          "done_map_end": {
+            "1": 249
+          },
+          "load_total_down_mib": 0.8835,
+          "load_total_up_mib": 0.013,
+          "load_per_client_mib": 0.8835,
+          "load_total_mbps": 2.92,
+          "load_per_client_mbps": 2.92,
+          "steady10s_per_client_down_kibs": 55.32,
+          "steady10s_per_client_up_kibs": 2.22,
+          "steady10s_total_down_kibs": 55.32,
+          "leave_ok": true
+        },
+        {
+          "n": 2,
+          "center": [
+            -248,
+            -8
+          ],
+          "target_chunk": [
+            -16,
+            -1
+          ],
+          "all_joined": true,
+          "done_count": 2,
+          "of_n": 2,
+          "load_wall_to_all_s": 3.116,
+          "per_client_t_s": {
+            "2": 2.994,
+            "1": 3.116
+          },
+          "done_map_end": {
+            "1": 249,
+            "2": 249
+          },
+          "load_total_down_mib": 2.1347,
+          "load_total_up_mib": 0.0354,
+          "load_per_client_mib": 1.0673,
+          "load_total_mbps": 5.842,
+          "load_per_client_mbps": 2.921,
+          "steady10s_per_client_down_kibs": 35.68,
+          "steady10s_per_client_up_kibs": 2.67,
+          "steady10s_total_down_kibs": 71.35,
+          "leave_ok": true
+        },
+        {
+          "n": 4,
+          "center": [
+            168,
+            88
+          ],
+          "target_chunk": [
+            10,
+            5
+          ],
+          "all_joined": true,
+          "done_count": 4,
+          "of_n": 4,
+          "load_wall_to_all_s": 3.297,
+          "per_client_t_s": {
+            "1": 2.719,
+            "2": 2.766,
+            "3": 3.287,
+            "4": 3.297
+          },
+          "done_map_end": {
+            "1": 249,
+            "2": 249,
+            "3": 249,
+            "4": 249
+          },
+          "load_total_down_mib": 2.751,
+          "load_total_up_mib": 0.0535,
+          "load_per_client_mib": 0.6877,
+          "load_total_mbps": 7.136,
+          "load_per_client_mbps": 1.784,
+          "steady10s_per_client_down_kibs": 25.12,
+          "steady10s_per_client_up_kibs": 2.46,
+          "steady10s_total_down_kibs": 100.49,
+          "leave_ok": true
+        }
+      ],
+      "cfg_host": {
+        "connect.tcpDelayMillis": "250",
+        "connect.quicTimeoutMillis": "1500",
+        "compression.adaptive": "false",
+        "chunkCache.enabled": "true"
+      }
+    },
+    "al": {
+      "vd_set": "OK vd=11",
+      "partA": {
+        "c1": {
+          "keel_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "compression.adaptive": "true",
+            "chunkCache.enabled": "true"
+          },
+          "first": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 9.124,
+            "load_s": 0.486,
+            "connect_to_done_s": 9.61,
+            "ping": {
+              "sent": 9,
+              "recv": 9,
+              "th": 1,
+              "p50": 96.3,
+              "p95": 102.3,
+              "mean": 94.7,
+              "max": 102.3
+            },
+            "transport": "QUIC",
+            "stream_rx": 1005639,
+            "stream_tx": 1427,
+            "vanilla_rx": 1198376,
+            "vanilla_tx": 1944,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.0017,
+            "load_win_up_wire_mib": 0.0006,
+            "conn_down_wire_mib": 1.0031,
+            "conn_up_wire_mib": 0.0282,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.24
+          },
+          "return": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 1.922,
+            "load_s": 2.104,
+            "connect_to_done_s": 4.025,
+            "ping": {
+              "sent": 25,
+              "recv": 25,
+              "th": 1,
+              "p50": 131.8,
+              "p95": 226.7,
+              "mean": 148.2,
+              "max": 230.0
+            },
+            "transport": "QUIC",
+            "stream_rx": 891620,
+            "stream_tx": 1536,
+            "vanilla_rx": 1044206,
+            "vanilla_tx": 2153,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.4499,
+            "load_win_up_wire_mib": 0.0087,
+            "conn_down_wire_mib": 0.8867,
+            "conn_up_wire_mib": 0.0247,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.21
+          }
+        },
+        "c2": {
+          "keel_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "compression.adaptive": "true",
+            "chunkCache.enabled": "true"
+          },
+          "first": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 7.275,
+            "load_s": 0.28,
+            "connect_to_done_s": 7.555,
+            "ping": {
+              "sent": 7,
+              "recv": 7,
+              "th": 1,
+              "p50": 94.0,
+              "p95": 103.4,
+              "mean": 93.8,
+              "max": 103.4
+            },
+            "transport": "QUIC",
+            "stream_rx": 1068252,
+            "stream_tx": 1411,
+            "vanilla_rx": 1230587,
+            "vanilla_tx": 1914,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.0007,
+            "load_win_up_wire_mib": 0.0003,
+            "conn_down_wire_mib": 1.0666,
+            "conn_up_wire_mib": 0.0269,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.21
+          },
+          "return": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 1.939,
+            "load_s": 2.389,
+            "connect_to_done_s": 4.329,
+            "ping": {
+              "sent": 27,
+              "recv": 27,
+              "th": 1,
+              "p50": 168.5,
+              "p95": 198.1,
+              "mean": 169.2,
+              "max": 223.3
+            },
+            "transport": "QUIC",
+            "stream_rx": 973625,
+            "stream_tx": 1566,
+            "vanilla_rx": 1142548,
+            "vanilla_tx": 2301,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.549,
+            "load_win_up_wire_mib": 0.0111,
+            "conn_down_wire_mib": 0.9697,
+            "conn_up_wire_mib": 0.0271,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.23
+          }
+        },
+        "c3": {
+          "keel_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "compression.adaptive": "true",
+            "chunkCache.enabled": "true"
+          },
+          "first": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 7.332,
+            "load_s": 0.305,
+            "connect_to_done_s": 7.637,
+            "ping": {
+              "sent": 7,
+              "recv": 7,
+              "th": 1,
+              "p50": 98.0,
+              "p95": 99.4,
+              "mean": 93.7,
+              "max": 99.4
+            },
+            "transport": "QUIC",
+            "stream_rx": 996460,
+            "stream_tx": 1415,
+            "vanilla_rx": 1160627,
+            "vanilla_tx": 1926,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.0006,
+            "load_win_up_wire_mib": 0.0003,
+            "conn_down_wire_mib": 0.9947,
+            "conn_up_wire_mib": 0.0262,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.21
+          },
+          "return": {
+            "joined": true,
+            "done249": true,
+            "loaded_end": 249,
+            "target_chunk": [
+              -2,
+              -1
+            ],
+            "join_to_world_s": 1.758,
+            "load_s": 2.336,
+            "connect_to_done_s": 4.095,
+            "ping": {
+              "sent": 27,
+              "recv": 27,
+              "th": 1,
+              "p50": 299.1,
+              "p95": 350.3,
+              "mean": 286.2,
+              "max": 358.8
+            },
+            "transport": "QUIC",
+            "stream_rx": 887755,
+            "stream_tx": 1568,
+            "vanilla_rx": 1053079,
+            "vanilla_tx": 2307,
+            "qs_raw": null,
+            "load_win_down_wire_mib": 0.5566,
+            "load_win_up_wire_mib": 0.011,
+            "conn_down_wire_mib": 0.9466,
+            "conn_up_wire_mib": 0.0247,
+            "conn_down_tcp_stream_mib": 0.0,
+            "conn_up_tcp_stream_mib": 0.0,
+            "leave_ok": true,
+            "leave_s": 0.21
+          }
+        }
+      },
+      "partB": [
+        {
+          "n": 1,
+          "center": [
+            -8,
+            216
+          ],
+          "target_chunk": [
+            -1,
+            13
+          ],
+          "all_joined": true,
+          "done_count": 1,
+          "of_n": 1,
+          "load_wall_to_all_s": 2.477,
+          "per_client_t_s": {
+            "1": 2.477
+          },
+          "done_map_end": {
+            "1": 249
+          },
+          "load_total_down_mib": 0.8818,
+          "load_total_up_mib": 0.0108,
+          "load_per_client_mib": 0.8818,
+          "load_total_mbps": 3.022,
+          "load_per_client_mbps": 3.022,
+          "steady10s_per_client_down_kibs": 54.55,
+          "steady10s_per_client_up_kibs": 2.15,
+          "steady10s_total_down_kibs": 54.55,
+          "leave_ok": true
+        }
+      ],
+      "cfg_host": {
+        "connect.tcpDelayMillis": "1500",
+        "connect.quicTimeoutMillis": "4000",
+        "compression.adaptive": "true",
+        "chunkCache.enabled": "true"
+      }
+    }
+  },
+  "finished_at": "2027-01-01 00:01:43"
+}

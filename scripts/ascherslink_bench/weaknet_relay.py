@@ -27,9 +27,10 @@ class _DirStat:
 
 
 class WeakNetRelay:
-    def __init__(self, listen_port, server_port, listen_host='127.0.0.1', server_host='127.0.0.1'):
+    def __init__(self, listen_port, server_port, listen_host='127.0.0.1', server_host='127.0.0.1', udp_server_port=None):
         self.listen_addr = (listen_host, listen_port)
         self.server_addr = (server_host, server_port)
+        self.udp_server_addr = (server_host, udp_server_port if udp_server_port else server_port)
         self.lock = threading.RLock()
         # config
         self.delay_ms = 0.0
@@ -157,7 +158,7 @@ class WeakNetRelay:
                     with self.lock:
                         if now < self._ignore_until:
                             continue
-                        if addr == self.server_addr:
+                        if addr == self.udp_server_addr or addr == self.server_addr:
                             direction = 'sc'
                         else:
                             direction = 'cs'
@@ -177,7 +178,7 @@ class WeakNetRelay:
                         if self.loss > 0 and random.random() < self.loss:
                             st.dropped_loss += 1
                             continue
-                        target = self.server_addr if direction == 'cs' else self._client_addr
+                        target = self.udp_server_addr if direction == 'cs' else self._client_addr
                         if target is None:
                             st.dropped_queue += 1
                             continue

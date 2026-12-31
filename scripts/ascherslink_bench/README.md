@@ -26,3 +26,11 @@ r.configure(delay_ms=45, jitter_ms=20, loss=0.03, cs_rate_bps=4_000_000, sc_rate
 snap = r.snapshot()  # 含 sc/cs out_bytes、drop_loss、drop_queue、delay_p50/p95/max_ms、tcp_sc_bytes
 r.close()
 ```
+
+## 2027-01-01 追加：审计勘误与官方口径对打参考脚本
+
+- 详细勘误（含旧巡回数据作废原因）见 `docs/AschersLink_审计交接与基准勘误_2027-01-01.md`。
+- 新增 `reference/bench_official_claims_v3.py` + `analyze_official_v3.py` + `pregen_query.py`：对齐官方对称 2 Mbps/80ms/0 丢包口径的三组（无优化 / 原版 Keel / AschersLink）对打，以及 N 客户端人数-吞吐测试。
+  - 归档版 `bench_official_claims_v3.py` 已修正 `load_per_client_mib` 漏加上行增量的公式笔误（新增 `load_per_client_mib_fixed` 键）；落盘的 `keel_official_results_v3.json` 中该字段仍为旧公式值。
+  - 运行该脚本需测试机上的 `win_ports.py`（在 `mc_opt/scripts/` 下，未随包附带）以及 `build_probe.py` 编译出的实验室探针 jar（`asm_check` 源码已更新至含 `LOADLIST`/`streamTx` 版本并归档在 `reference/`）。
+- `reference/al_keel_vs_ascherslink.py` 文件头已加作废警告：其 `do_tour` 巡回判据有误，仅保留用于核对历史原始 JSON，切勿复用其巡回指标。
