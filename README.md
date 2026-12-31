@@ -57,17 +57,24 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 > 上面主体内容与上游 `LeHon-HCl/aschers-requiem` 原版 README 保持一致，避免上游更新 README 时产生冲突。本节说明本 fork 的定制版如何分发与构建。
 
 - **定位**：本 fork 是「在官方整合包基础上用 AschersLink 替换原 `AschersRequiem-NetFix-1.0.jar`」的**配方与构建仓**。按上游惯例，约 110 MB 的整合包 zip 属于构建产物，只发布在本 fork 的 [Releases](https://github.com/CelestNya/aschers-requiem/releases)，不提交进 git。
-- **当前候选版**：`v0.4.3-ascherslink`（基于上游 `v0.4.2`，预发布测试包），下载见 Releases 中同名预发布。上游 PR #1 已主动撤回，待本 fork 内整理与审计完成、实测达标后再评估是否向上游提交。
+- **当前候选版**：`v0.4.3-ascherslink-perf`（基于 **`v0.4.2-perf`** 性能基座，完整保留 Lumi 与 TickIndex；FCC 的 libdeflate 已内置于 AschersLink，NetFix 被替换，共 34 个模组 jar）。
+  - 注意：旧预发布 `v0.4.3-ascherslink` 曾误用上游非 perf `v0.4.2` 基座导致丢失 Lumi/TickIndex，**已作废**，勘误与验收证据见 `docs/AschersLink_perf基座恢复说明.md`。
+  - 上游 PR #1 已主动撤回，待本 fork 内整理与审计完成、实测达标后再评估是否向上游提交。
 - **配方文件**：根目录 `pack-recipe.json` 用文本明确记录基座上游 zip 的 SHA-256、移除/加入的模组、模组 jar 的来源 commit 与 SHA-256，以及预期输出 zip 的 SHA-256。
 - **可复现构建**（相同输入逐字节可复现，zip 条目时间戳固定）：
 
   ```bash
-  python scripts/build_ascherslink_release.py     --base-zip /path/to/aschers-requiem-v0.4.2-cf.zip     --al-jar /path/to/ascherslink-0.1.0+1.7.10-forge.jar     --out-dir ./build/v0.4.3-ascherslink     --out-zip ./build/aschers-requiem-v0.4.3-ascherslink-cf.zip
+  python scripts/build_ascherslink_release.py \
+    --base-zip /path/to/aschers-requiem-v0.4.2-perf.zip \
+    --al-jar /path/to/ascherslink-0.1.0+1.7.10-forge.jar \
+    --out-dir ./build/v0.4.3-ascherslink-perf \
+    --out-zip ./build/aschers-requiem-v0.4.3-ascherslink-perf-cf.zip
   ```
 
   脚本默认读取根目录 `pack-recipe.json` 并校验基座 zip、AschersLink jar 和输出 zip 的 SHA-256。若你有意升级了输入内容导致输出哈希变化，先用 `--no-verify-output-hash` 构建拿到新哈希，再回填 `pack-recipe.json`。
 - **分支约定**：`main` 为本 fork 定制版配方与文档主线；`upstream` remote 仅用于只读跟踪上游，已在本地配置禁止向 `upstream` 推送（push URL 设为 `DISABLED`）。
 - **文档入口**：
+  - perf 基座恢复与失误勘误（必读）：
   - 审计交接与基准勘误（含已撤回结论，优先阅读）：`docs/AschersLink_审计交接与基准勘误_2027-01-01.md`
   - M3 实验方法与整合包验收报告：`docs/AschersLink_M3实验方法与整合包验收报告_2026-12-31.md`
   - 构建与复现脚本说明：`scripts/ascherslink_bench/README.md`

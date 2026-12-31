@@ -1,15 +1,32 @@
 {
   "schema": 1,
   "pack_name": "灰烬余晖",
-  "target_version": "v0.4.3-ascherslink",
+  "target_version": "v0.4.3-ascherslink-perf",
   "base": {
-    "version": "v0.4.2",
-    "zip_name": "aschers-requiem-v0.4.2-cf.zip",
-    "release_page": "https://github.com/LeHon-HCl/aschers-requiem/releases",
-    "sha256": "5f304a2a9c83bf2be8c211150abb5599cdf5fec03acb9335e2961726eecf817e"
+    "version": "v0.4.2-perf",
+    "zip_name": "aschers-requiem-v0.4.2-perf.zip",
+    "origin": "由上游 v0.4.2-cf.zip 原样叠加 Lumi 1.2.2、TickIndex 1.0、FCC 1.0 三个性能 jar 生成（其余 185 个文件与上游逐字节一致），生成脚本 mc_opt/scripts/repack_v042_perf.py，详见 docs/AschersLink_perf基座恢复说明.md",
+    "sha256": "dfa47c3f293f1dfcc315e4f6de8708fc9ada83552741b28f6cc4a24b86aa8bef"
   },
   "remove_mods": [
-    "AschersRequiem-NetFix-1.0.jar"
+    "AschersRequiem-NetFix-1.0.jar",
+    "fastchunkcodec-1.0.jar"
+  ],
+  "remove_notes": {
+    "AschersRequiem-NetFix-1.0.jar": "由 AschersLink 替换网络栈",
+    "fastchunkcodec-1.0.jar": "FCC 的 libdeflate 区块压缩已内置于 AschersLink（advanced.fcc.enabled 默认 true），不得重复安装独立 FCC jar"
+  },
+  "required_mods": [
+    {
+      "file": "lumi-mc1.7.10-1.2.2.jar",
+      "sha256": "27b82c720f368b437d3c15c6c8d86e1fdd366e2666d7026bca510be9f673a701",
+      "reason": "perf 包既有光照引擎优化，不属于 AschersLink 合并范围，必须保留"
+    },
+    {
+      "file": "tickindex-1.0.jar",
+      "sha256": "85ab5905ef9bb24bd443834dc4803afcbd443554ae3d5b35c2c4183c96f3e242",
+      "reason": "perf 包既有计划刻调度/空间索引优化，不属于 AschersLink 合并范围，必须保留（注：默认 budget=true，工业档收益尚未验证）"
+    }
   ],
   "add_mods": [
     {
@@ -23,12 +40,12 @@
       "jar_url": null
     }
   ],
-  "expected_mod_jar_count": 32,
+  "expected_mod_jar_count": 34,
   "forbidden_mod_substrings": [
     "netfix",
     "fastchunkcodec",
     "keel"
   ],
-  "output_zip_name": "aschers-requiem-v0.4.3-ascherslink-cf.zip",
-  "expected_output_sha256": "b78e851f92f6df5c225eb52c1d5978943eb92e81d819eb37e08cb7de90790b4b"
+  "output_zip_name": "aschers-requiem-v0.4.3-ascherslink-perf-cf.zip",
+  "expected_output_sha256": "fbe08b72511404bad60c79ae7fd69c449170a14726977b670e11eb018700a2c6"
 }

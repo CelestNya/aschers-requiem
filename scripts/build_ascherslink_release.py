@@ -58,6 +58,18 @@ def verify_submodule_head(repo_root, al_entry, skip=False):
     return head
 
 
+def verify_required_mods(mods_dir, jars, required_mods):
+    """Hard gate: perf/non-optional mods that must exist with exact SHA-256."""
+    for req in required_mods:
+        name = req['file']
+        if name not in jars:
+            raise SystemExit(f'Required mod missing from pack: {name} (reason: {req.get("reason", "")})')
+        actual = sha256_file(os.path.join(mods_dir, name))
+        if req.get('sha256') and actual != req['sha256']:
+            raise SystemExit(f'Required mod SHA-256 mismatch for {name}: {actual} != {req["sha256"]}')
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--recipe', default=os.path.join(REPO_ROOT, 'pack-recipe.json'))
@@ -126,6 +138,7 @@ def main():
         shutil.copy2(al_jar, os.path.join(mods_dir, add_mod_name))
 
         jars = sorted(f for f in os.listdir(mods_dir) if f.lower().endswith('.jar'))
+        verify_required_mods(mods_dir, jars, recipe.get('required_mods') or [])
         if len(jars) != expected_mod_count:
             raise SystemExit(f'Expected {expected_mod_count} mod jars, got {len(jars)}')
         for j in jars:
@@ -149,7 +162,8 @@ def main():
             f'<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>{html.escape(title)}</title></head>\n'
             f'<body><h1>{html.escape(title)}</h1>\n'
             '<p>Minecraft 1.7.10 / Forge 10.13.4.1614 · 模组全部随包内置（manifest files 为空，经 overrides 提供）</p>\n'
-            '<p>联机网络栈：AschersLink（基于 Keel 1.7.10 fork 的私有整合模组，合并 NetFix 要点、libdeflate 与 Better LAN），替换原 AschersRequiem-NetFix-1.0.jar。</p>\n'
+            '<p>基座：v0.4.2-perf（完整保留 Lumi 与 TickIndex 性能模组；FCC 的 libdeflate 压缩已内置于 AschersLink，故移除独立 FCC jar 与 NetFix）。</p>\n'
+            '<p>联机网络栈：AschersLink（基于 Keel 1.7.10 fork 的私有整合模组，合并 NetFix 要点、libdeflate 与 Better LAN）。</p>\n'
             f'<ul>\n{lis}\n</ul>\n</body></html>\n'
         )
         with open(os.path.join(stage, 'modlist.html'), 'w', encoding='utf-8', newline='\n') as f:
