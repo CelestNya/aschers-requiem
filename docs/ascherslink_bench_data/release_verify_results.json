@@ -1,0 +1,938 @@
+{
+  "zip_audit": {
+    "ok": true,
+    "removed": [
+      "overrides/mods/AschersRequiem-NetFix-1.0.jar"
+    ],
+    "added": [
+      "overrides/mods/ascherslink-0.1.0+1.7.10-forge.jar"
+    ],
+    "changed": [
+      "manifest.json",
+      "modlist.html"
+    ],
+    "mod_jars_count_b": 32,
+    "al_jar_sha256": "3115ae3db20ca8da0b5d38e0bcaecf12b97e21e74f45cb1557b9a88f546add85",
+    "manifest_version": "v0.4.3-ascherslink",
+    "zip_sha256_deterministic": "b78e851f92f6df5c225eb52c1d5978943eb92e81d819eb37e08cb7de90790b4b",
+    "zip_entries": 185
+  },
+  "p1_pure_boot": {
+    "alive_after_menu_window": true,
+    "startup_log_signal": true,
+    "visible_windows": [
+      "Minecraft 1.7.10"
+    ],
+    "evidence_lines": [
+      "[18:40:55] [Client thread/INFO]: Created: 64x64 textures/blocks-atlas",
+      "[18:41:00] [Client thread/INFO]: Created: 16x16 textures/items-atlas",
+      "[18:40:55] [Thread-14/INFO] [STDOUT]: [paulscode.sound.SoundSystemLogger:message:69]: Initializing LWJGL OpenAL",
+      "[18:40:55] [Thread-14/INFO] [STDOUT]: [paulscode.sound.SoundSystemLogger:message:69]:     (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)"
+    ],
+    "ascherslink_logged": true,
+    "mods_count": 32,
+    "no_probes_in_mods": true,
+    "fatal_sample": [],
+    "ok": true
+  },
+  "compat": {
+    "newClient_to_oldServer": {
+      "ok": true,
+      "detail": {
+        "joined": true,
+        "join_s": 7.35,
+        "transport_after_join": "Vanilla_TCP",
+        "transport_end": "Vanilla_TCP",
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.42,
+        "tour_wall_s": 7.36,
+        "batch_sc_wire_mb": 1.977,
+        "eff_tcpDelay": "OK 1500",
+        "eff_quicTimeout": "OK 4000",
+        "eff_adaptive": "OK true",
+        "client_log_errors": [],
+        "error_state": null
+      },
+      "host_log_errors": []
+    },
+    "oldClient_to_newServer": {
+      "ok": true,
+      "detail": {
+        "joined": true,
+        "join_s": 6.65,
+        "transport_after_join": "Vanilla_or_NetFix_TCP",
+        "transport_end": "Vanilla_or_NetFix_TCP",
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.29,
+        "tour_wall_s": 6.35,
+        "batch_sc_wire_mb": 1.9,
+        "eff_tcpDelay": null,
+        "eff_quicTimeout": null,
+        "eff_adaptive": null,
+        "client_log_errors": [],
+        "error_state": null
+      },
+      "host_log_errors": []
+    }
+  },
+  "ab": {
+    "order": [
+      "A",
+      "B",
+      "B",
+      "A",
+      "B",
+      "A",
+      "A",
+      "B"
+    ],
+    "relay_cfg": {
+      "delay_ms": 45,
+      "jitter_ms": 20,
+      "loss": 0.03,
+      "cs_rate_bps": 4000000,
+      "sc_rate_bps": 4000000,
+      "max_queue_s": 2.5
+    },
+    "runs": [
+      {
+        "pack": "A",
+        "tag": "ab_r1_A",
+        "probe_ports": [
+          60410,
+          60411
+        ],
+        "joined": true,
+        "join_s": 5.75,
+        "gui_disconnected_during_join": false,
+        "transport_after_join": "Vanilla_or_NetFix_TCP",
+        "tour_wall_s": 8.03,
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.5,
+        "hop_t_load_max_s": 2.35,
+        "batch_sc_wire_mb": 2.172,
+        "hop_details": [
+          {
+            "idx": 0,
+            "pos": [
+              -280,
+              -8
+            ],
+            "t_load25_s": 0.05,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.172
+          },
+          {
+            "idx": 1,
+            "pos": [
+              -264,
+              152
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.203
+          },
+          {
+            "idx": 2,
+            "pos": [
+              -248,
+              312
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.163
+          },
+          {
+            "idx": 3,
+            "pos": [
+              -120,
+              -56
+            ],
+            "t_load25_s": 0.9,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.297
+          },
+          {
+            "idx": 4,
+            "pos": [
+              -104,
+              104
+            ],
+            "t_load25_s": 0.06,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.071
+          },
+          {
+            "idx": 5,
+            "pos": [
+              -88,
+              264
+            ],
+            "t_load25_s": 0.37,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.156
+          },
+          {
+            "idx": 6,
+            "pos": [
+              -72,
+              424
+            ],
+            "t_load25_s": 2.35,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.953
+          },
+          {
+            "idx": 7,
+            "pos": [
+              40,
+              24
+            ],
+            "t_load25_s": 0.12,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.156
+          }
+        ],
+        "saw_disconnect_during_tour": false,
+        "transport_end": "Vanilla_or_NetFix_TCP",
+        "client_log_errors": [],
+        "run_index": 1
+      },
+      {
+        "pack": "B",
+        "tag": "ab_r2_B",
+        "probe_ports": [
+          57093,
+          57094
+        ],
+        "eff_tcpDelay": "OK 1500",
+        "eff_quicTimeout": "OK 4000",
+        "eff_adaptive": "OK true",
+        "joined": true,
+        "join_s": 5.51,
+        "gui_disconnected_during_join": false,
+        "transport_after_join": "QUIC",
+        "tour_wall_s": 7.69,
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.46,
+        "hop_t_load_max_s": 1.12,
+        "batch_sc_wire_mb": 2.424,
+        "hop_details": [
+          {
+            "idx": 0,
+            "pos": [
+              -280,
+              -8
+            ],
+            "t_load25_s": 0.08,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.281
+          },
+          {
+            "idx": 1,
+            "pos": [
+              -264,
+              152
+            ],
+            "t_load25_s": 0.1,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.031
+          },
+          {
+            "idx": 2,
+            "pos": [
+              -248,
+              312
+            ],
+            "t_load25_s": 1.12,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.578
+          },
+          {
+            "idx": 3,
+            "pos": [
+              -120,
+              -56
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.098
+          },
+          {
+            "idx": 4,
+            "pos": [
+              -104,
+              104
+            ],
+            "t_load25_s": 1.03,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.503
+          },
+          {
+            "idx": 5,
+            "pos": [
+              -88,
+              264
+            ],
+            "t_load25_s": 0.07,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.226
+          },
+          {
+            "idx": 6,
+            "pos": [
+              -72,
+              424
+            ],
+            "t_load25_s": 1.11,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.526
+          },
+          {
+            "idx": 7,
+            "pos": [
+              40,
+              24
+            ],
+            "t_load25_s": 0.07,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.181
+          }
+        ],
+        "saw_disconnect_during_tour": false,
+        "transport_end": "QUIC",
+        "client_log_errors": [],
+        "run_index": 2
+      },
+      {
+        "pack": "B",
+        "tag": "ab_r3_B",
+        "probe_ports": [
+          60484,
+          60485
+        ],
+        "eff_tcpDelay": "OK 1500",
+        "eff_quicTimeout": "OK 4000",
+        "eff_adaptive": "OK true",
+        "joined": true,
+        "join_s": 5.53,
+        "gui_disconnected_during_join": false,
+        "transport_after_join": "QUIC",
+        "tour_wall_s": 6.44,
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.3,
+        "hop_t_load_max_s": 1.08,
+        "batch_sc_wire_mb": 1.832,
+        "hop_details": [
+          {
+            "idx": 0,
+            "pos": [
+              -280,
+              -8
+            ],
+            "t_load25_s": 0.11,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.086
+          },
+          {
+            "idx": 1,
+            "pos": [
+              -264,
+              152
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.074
+          },
+          {
+            "idx": 2,
+            "pos": [
+              -248,
+              312
+            ],
+            "t_load25_s": 0.26,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.308
+          },
+          {
+            "idx": 3,
+            "pos": [
+              -120,
+              -56
+            ],
+            "t_load25_s": 1.08,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.448
+          },
+          {
+            "idx": 4,
+            "pos": [
+              -104,
+              104
+            ],
+            "t_load25_s": 0.05,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.148
+          },
+          {
+            "idx": 5,
+            "pos": [
+              -88,
+              264
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.2
+          },
+          {
+            "idx": 6,
+            "pos": [
+              -72,
+              424
+            ],
+            "t_load25_s": 0.68,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.38
+          },
+          {
+            "idx": 7,
+            "pos": [
+              40,
+              24
+            ],
+            "t_load25_s": 0.08,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.188
+          }
+        ],
+        "saw_disconnect_during_tour": false,
+        "transport_end": "QUIC",
+        "client_log_errors": [],
+        "run_index": 3
+      },
+      {
+        "pack": "A",
+        "tag": "ab_r4_A",
+        "probe_ports": [
+          63369,
+          63370
+        ],
+        "joined": true,
+        "join_s": 6.18,
+        "gui_disconnected_during_join": false,
+        "transport_after_join": "Vanilla_or_NetFix_TCP",
+        "tour_wall_s": 7.92,
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.49,
+        "hop_t_load_max_s": 2.09,
+        "batch_sc_wire_mb": 2.33,
+        "hop_details": [
+          {
+            "idx": 0,
+            "pos": [
+              -280,
+              -8
+            ],
+            "t_load25_s": 0.05,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.188
+          },
+          {
+            "idx": 1,
+            "pos": [
+              -264,
+              152
+            ],
+            "t_load25_s": 0.11,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.219
+          },
+          {
+            "idx": 2,
+            "pos": [
+              -248,
+              312
+            ],
+            "t_load25_s": 0.11,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.136
+          },
+          {
+            "idx": 3,
+            "pos": [
+              -120,
+              -56
+            ],
+            "t_load25_s": 0.28,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.21
+          },
+          {
+            "idx": 4,
+            "pos": [
+              -104,
+              104
+            ],
+            "t_load25_s": 0.1,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.125
+          },
+          {
+            "idx": 5,
+            "pos": [
+              -88,
+              264
+            ],
+            "t_load25_s": 1.12,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.469
+          },
+          {
+            "idx": 6,
+            "pos": [
+              -72,
+              424
+            ],
+            "t_load25_s": 0.05,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.188
+          },
+          {
+            "idx": 7,
+            "pos": [
+              40,
+              24
+            ],
+            "t_load25_s": 2.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.797
+          }
+        ],
+        "saw_disconnect_during_tour": false,
+        "transport_end": "Vanilla_or_NetFix_TCP",
+        "client_log_errors": [],
+        "run_index": 4
+      },
+      {
+        "pack": "B",
+        "tag": "ab_r5_B",
+        "probe_ports": [
+          50162,
+          50163
+        ],
+        "eff_tcpDelay": "OK 1500",
+        "eff_quicTimeout": "OK 4000",
+        "eff_adaptive": "OK true",
+        "joined": true,
+        "join_s": 5.66,
+        "gui_disconnected_during_join": false,
+        "transport_after_join": "QUIC",
+        "tour_wall_s": 6.54,
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.32,
+        "hop_t_load_max_s": 1.08,
+        "batch_sc_wire_mb": 2.093,
+        "hop_details": [
+          {
+            "idx": 0,
+            "pos": [
+              -280,
+              -8
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.281
+          },
+          {
+            "idx": 1,
+            "pos": [
+              -264,
+              152
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.126
+          },
+          {
+            "idx": 2,
+            "pos": [
+              -248,
+              312
+            ],
+            "t_load25_s": 0.75,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.436
+          },
+          {
+            "idx": 3,
+            "pos": [
+              -120,
+              -56
+            ],
+            "t_load25_s": 0.06,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.053
+          },
+          {
+            "idx": 4,
+            "pos": [
+              -104,
+              104
+            ],
+            "t_load25_s": 1.08,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.541
+          },
+          {
+            "idx": 5,
+            "pos": [
+              -88,
+              264
+            ],
+            "t_load25_s": 0.08,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.222
+          },
+          {
+            "idx": 6,
+            "pos": [
+              -72,
+              424
+            ],
+            "t_load25_s": 0.25,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.228
+          },
+          {
+            "idx": 7,
+            "pos": [
+              40,
+              24
+            ],
+            "t_load25_s": 0.13,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.208
+          }
+        ],
+        "saw_disconnect_during_tour": false,
+        "transport_end": "QUIC",
+        "client_log_errors": [],
+        "run_index": 5
+      },
+      {
+        "pack": "A",
+        "tag": "ab_r6_A",
+        "probe_ports": [
+          55049,
+          55050
+        ],
+        "joined": true,
+        "join_s": 5.52,
+        "gui_disconnected_during_join": false,
+        "transport_after_join": "Vanilla_or_NetFix_TCP",
+        "tour_wall_s": 5.17,
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.15,
+        "hop_t_load_max_s": 0.37,
+        "batch_sc_wire_mb": 1.444,
+        "hop_details": [
+          {
+            "idx": 0,
+            "pos": [
+              -280,
+              -8
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.203
+          },
+          {
+            "idx": 1,
+            "pos": [
+              -264,
+              152
+            ],
+            "t_load25_s": 0.12,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.141
+          },
+          {
+            "idx": 2,
+            "pos": [
+              -248,
+              312
+            ],
+            "t_load25_s": 0.07,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.188
+          },
+          {
+            "idx": 3,
+            "pos": [
+              -120,
+              -56
+            ],
+            "t_load25_s": 0.05,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.104
+          },
+          {
+            "idx": 4,
+            "pos": [
+              -104,
+              104
+            ],
+            "t_load25_s": 0.37,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.297
+          },
+          {
+            "idx": 5,
+            "pos": [
+              -88,
+              264
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.194
+          },
+          {
+            "idx": 6,
+            "pos": [
+              -72,
+              424
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.131
+          },
+          {
+            "idx": 7,
+            "pos": [
+              40,
+              24
+            ],
+            "t_load25_s": 0.29,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.188
+          }
+        ],
+        "saw_disconnect_during_tour": false,
+        "transport_end": "Vanilla_or_NetFix_TCP",
+        "client_log_errors": [],
+        "run_index": 6
+      },
+      {
+        "pack": "A",
+        "tag": "ab_r7_A",
+        "probe_ports": [
+          54511,
+          54512
+        ],
+        "joined": true,
+        "join_s": 6.01,
+        "gui_disconnected_during_join": false,
+        "transport_after_join": "Vanilla_or_NetFix_TCP",
+        "tour_wall_s": 6.21,
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.28,
+        "hop_t_load_max_s": 1.09,
+        "batch_sc_wire_mb": 1.453,
+        "hop_details": [
+          {
+            "idx": 0,
+            "pos": [
+              -280,
+              -8
+            ],
+            "t_load25_s": 0.06,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.109
+          },
+          {
+            "idx": 1,
+            "pos": [
+              -264,
+              152
+            ],
+            "t_load25_s": 0.06,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.188
+          },
+          {
+            "idx": 2,
+            "pos": [
+              -248,
+              312
+            ],
+            "t_load25_s": 0.07,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.099
+          },
+          {
+            "idx": 3,
+            "pos": [
+              -120,
+              -56
+            ],
+            "t_load25_s": 0.69,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.201
+          },
+          {
+            "idx": 4,
+            "pos": [
+              -104,
+              104
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.074
+          },
+          {
+            "idx": 5,
+            "pos": [
+              -88,
+              264
+            ],
+            "t_load25_s": 1.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.469
+          },
+          {
+            "idx": 6,
+            "pos": [
+              -72,
+              424
+            ],
+            "t_load25_s": 0.07,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.109
+          },
+          {
+            "idx": 7,
+            "pos": [
+              40,
+              24
+            ],
+            "t_load25_s": 0.08,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.203
+          }
+        ],
+        "saw_disconnect_during_tour": false,
+        "transport_end": "Vanilla_or_NetFix_TCP",
+        "client_log_errors": [],
+        "run_index": 7
+      },
+      {
+        "pack": "B",
+        "tag": "ab_r8_B",
+        "probe_ports": [
+          51352,
+          51353
+        ],
+        "eff_tcpDelay": "OK 1500",
+        "eff_quicTimeout": "OK 4000",
+        "eff_adaptive": "OK true",
+        "joined": true,
+        "join_s": 5.78,
+        "gui_disconnected_during_join": false,
+        "transport_after_join": "QUIC",
+        "tour_wall_s": 7.24,
+        "hops_completed_25of25": 8,
+        "hop_t_load_mean_s": 0.41,
+        "hop_t_load_max_s": 1.01,
+        "batch_sc_wire_mb": 2.19,
+        "hop_details": [
+          {
+            "idx": 0,
+            "pos": [
+              -280,
+              -8
+            ],
+            "t_load25_s": 0.06,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.234
+          },
+          {
+            "idx": 1,
+            "pos": [
+              -264,
+              152
+            ],
+            "t_load25_s": 0.08,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.019
+          },
+          {
+            "idx": 2,
+            "pos": [
+              -248,
+              312
+            ],
+            "t_load25_s": 0.89,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.429
+          },
+          {
+            "idx": 3,
+            "pos": [
+              -120,
+              -56
+            ],
+            "t_load25_s": 0.05,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.064
+          },
+          {
+            "idx": 4,
+            "pos": [
+              -104,
+              104
+            ],
+            "t_load25_s": 0.73,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.45
+          },
+          {
+            "idx": 5,
+            "pos": [
+              -88,
+              264
+            ],
+            "t_load25_s": 0.09,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.227
+          },
+          {
+            "idx": 6,
+            "pos": [
+              -72,
+              424
+            ],
+            "t_load25_s": 0.33,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.271
+          },
+          {
+            "idx": 7,
+            "pos": [
+              40,
+              24
+            ],
+            "t_load25_s": 1.01,
+            "loaded25": 25,
+            "wire_mb_during_hop": 0.495
+          }
+        ],
+        "saw_disconnect_during_tour": false,
+        "transport_end": "QUIC",
+        "client_log_errors": [],
+        "run_index": 8
+      }
+    ]
+  },
+  "fatal": null,
+  "leftover": []
+}

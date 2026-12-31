@@ -1,0 +1,1527 @@
+{
+  "groups": {
+    "g1": {
+      "scenarios": {
+        "s2_base_r1": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {},
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 6.82,
+          "duration_s": 20.02,
+          "transport": "QUIC",
+          "wire_mbps_total": 1.887,
+          "vanilla_equiv_mbps": 2.11,
+          "vanilla_equiv_mb": 5.04,
+          "rtt_min_ms": 66.3,
+          "rtt_p50_ms": 431.2,
+          "rtt_p95_ms": 1076.1,
+          "rtt_infl_p50_ms": 364.9,
+          "rtt_infl_p95_ms": 1009.8,
+          "cwnd_avg_kb": 254.5,
+          "squeue_avg": 62.4,
+          "squeue_max": 154,
+          "lost_pct": 1.72,
+          "cong_events": 6,
+          "sc_delay_p50_ms": 365.1,
+          "sc_delay_p95_ms": 1218.1,
+          "sc_delay_max_ms": 1503.5,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "s2_adapt_r1": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {
+            "compression.adaptive": "true"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 2.59,
+          "duration_s": 20.01,
+          "transport": "QUIC",
+          "wire_mbps_total": 1.93,
+          "vanilla_equiv_mbps": 2.059,
+          "vanilla_equiv_mb": 4.91,
+          "rtt_min_ms": 64.5,
+          "rtt_p50_ms": 341.2,
+          "rtt_p95_ms": 767.3,
+          "rtt_infl_p50_ms": 272.4,
+          "rtt_infl_p95_ms": 702.8,
+          "cwnd_avg_kb": 254.8,
+          "squeue_avg": 63.7,
+          "squeue_max": 154,
+          "lost_pct": 2.02,
+          "cong_events": 11,
+          "sc_delay_p50_ms": 282.8,
+          "sc_delay_p95_ms": 943.9,
+          "sc_delay_max_ms": 1081.0,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "s2_base_r2": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {},
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 2.55,
+          "duration_s": 20.01,
+          "transport": "QUIC",
+          "wire_mbps_total": 1.896,
+          "vanilla_equiv_mbps": 2.144,
+          "vanilla_equiv_mb": 5.11,
+          "rtt_min_ms": 65.2,
+          "rtt_p50_ms": 416.6,
+          "rtt_p95_ms": 857.3,
+          "rtt_infl_p50_ms": 351.2,
+          "rtt_infl_p95_ms": 779.2,
+          "cwnd_avg_kb": 255.0,
+          "squeue_avg": 80.1,
+          "squeue_max": 169,
+          "lost_pct": 2.02,
+          "cong_events": 10,
+          "sc_delay_p50_ms": 380.7,
+          "sc_delay_p95_ms": 873.3,
+          "sc_delay_max_ms": 1334.1,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "s2_adapt_r2": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {
+            "compression.adaptive": "true"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 2.54,
+          "duration_s": 20.02,
+          "transport": "QUIC",
+          "wire_mbps_total": 1.957,
+          "vanilla_equiv_mbps": 2.01,
+          "vanilla_equiv_mb": 4.8,
+          "rtt_min_ms": 68.1,
+          "rtt_p50_ms": 403.5,
+          "rtt_p95_ms": 844.4,
+          "rtt_infl_p50_ms": 335.4,
+          "rtt_infl_p95_ms": 776.3,
+          "cwnd_avg_kb": 254.8,
+          "squeue_avg": 71.7,
+          "squeue_max": 169,
+          "lost_pct": 1.26,
+          "cong_events": 6,
+          "sc_delay_p50_ms": 381.4,
+          "sc_delay_p95_ms": 903.5,
+          "sc_delay_max_ms": 950.1,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "s2_base_r3": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {},
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 2.5,
+          "duration_s": 20.01,
+          "transport": "QUIC",
+          "wire_mbps_total": 1.948,
+          "vanilla_equiv_mbps": 2.009,
+          "vanilla_equiv_mb": 4.79,
+          "rtt_min_ms": 62.4,
+          "rtt_p50_ms": 433.8,
+          "rtt_p95_ms": 1077.6,
+          "rtt_infl_p50_ms": 371.4,
+          "rtt_infl_p95_ms": 1015.2,
+          "cwnd_avg_kb": 255.0,
+          "squeue_avg": 63.7,
+          "squeue_max": 164,
+          "lost_pct": 1.54,
+          "cong_events": 5,
+          "sc_delay_p50_ms": 410.6,
+          "sc_delay_p95_ms": 1239.8,
+          "sc_delay_max_ms": 1558.6,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "s2_adapt_r3": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {
+            "compression.adaptive": "true"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 2.81,
+          "duration_s": 20.0,
+          "transport": "QUIC",
+          "wire_mbps_total": 1.88,
+          "vanilla_equiv_mbps": 2.087,
+          "vanilla_equiv_mb": 4.98,
+          "rtt_min_ms": 67.7,
+          "rtt_p50_ms": 399.3,
+          "rtt_p95_ms": 958.9,
+          "rtt_infl_p50_ms": 331.6,
+          "rtt_infl_p95_ms": 891.2,
+          "cwnd_avg_kb": 255.0,
+          "squeue_avg": 64.8,
+          "squeue_max": 164,
+          "lost_pct": 2.1,
+          "cong_events": 6,
+          "sc_delay_p50_ms": 265.9,
+          "sc_delay_p95_ms": 974.8,
+          "sc_delay_max_ms": 1470.2,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "s2_tq20_adapt": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {
+            "compression.adaptive": "true",
+            "chunks.targetQueueMillis": "20"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 2.59,
+          "duration_s": 20.0,
+          "transport": "QUIC",
+          "wire_mbps_total": 1.848,
+          "vanilla_equiv_mbps": 2.03,
+          "vanilla_equiv_mb": 4.84,
+          "rtt_min_ms": 63.4,
+          "rtt_p50_ms": 473.9,
+          "rtt_p95_ms": 978.1,
+          "rtt_infl_p50_ms": 402.0,
+          "rtt_infl_p95_ms": 906.2,
+          "cwnd_avg_kb": 254.8,
+          "squeue_avg": 69.0,
+          "squeue_max": 169,
+          "lost_pct": 2.18,
+          "cong_events": 4,
+          "sc_delay_p50_ms": 365.5,
+          "sc_delay_p95_ms": 1172.3,
+          "sc_delay_max_ms": 1545.3,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "s2_tq120_adapt": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {
+            "compression.adaptive": "true",
+            "chunks.targetQueueMillis": "120"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 3.06,
+          "duration_s": 20.01,
+          "transport": "QUIC",
+          "wire_mbps_total": 1.544,
+          "vanilla_equiv_mbps": 1.838,
+          "vanilla_equiv_mb": 4.38,
+          "rtt_min_ms": 64.4,
+          "rtt_p50_ms": 319.8,
+          "rtt_p95_ms": 905.8,
+          "rtt_infl_p50_ms": 247.8,
+          "rtt_infl_p95_ms": 829.9,
+          "cwnd_avg_kb": 255.1,
+          "squeue_avg": 93.1,
+          "squeue_max": 169,
+          "lost_pct": 2.84,
+          "cong_events": 6,
+          "sc_delay_p50_ms": 198.2,
+          "sc_delay_p95_ms": 1017.0,
+          "sc_delay_max_ms": 1372.2,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "s2_pacing_off_r1": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {
+            "pacing.enabled": "false"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 2.65,
+          "duration_s": 20.0,
+          "transport": "QUIC",
+          "wire_mbps_total": 1.844,
+          "vanilla_equiv_mbps": 2.02,
+          "vanilla_equiv_mb": 4.82,
+          "rtt_min_ms": 63.5,
+          "rtt_p50_ms": 329.3,
+          "rtt_p95_ms": 846.8,
+          "rtt_infl_p50_ms": 265.9,
+          "rtt_infl_p95_ms": 783.3,
+          "cwnd_avg_kb": 255.1,
+          "squeue_avg": 69.0,
+          "squeue_max": 164,
+          "lost_pct": 1.68,
+          "cong_events": 9,
+          "sc_delay_p50_ms": 240.7,
+          "sc_delay_p95_ms": 848.9,
+          "sc_delay_max_ms": 1281.1,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "s2_pacing_off_r2": {
+          "kind": "bandwidth",
+          "client_cfg": {
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000",
+            "quic.resumeGraceSeconds": "0"
+          },
+          "server_cfg": {
+            "pacing.enabled": "false"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.01,
+            "cs_rate_bps": 8000000,
+            "sc_rate_bps": 2000000,
+            "max_queue_s": 2.0
+          },
+          "joined": true,
+          "join_s": 4.7,
+          "duration_s": 20.02,
+          "transport": "Keel_TCP",
+          "wire_mbps_total": 1.901,
+          "vanilla_equiv_mbps": 2.118,
+          "vanilla_equiv_mb": 5.05,
+          "rtt_min_ms": 0.0,
+          "rtt_p50_ms": 0.0,
+          "rtt_p95_ms": 0.0,
+          "rtt_infl_p50_ms": 0.0,
+          "rtt_infl_p95_ms": 0.0,
+          "cwnd_avg_kb": null,
+          "squeue_avg": 83.1,
+          "squeue_max": 169,
+          "lost_pct": null,
+          "cong_events": 0,
+          "sc_delay_p50_ms": 0.0,
+          "sc_delay_p95_ms": 0.0,
+          "sc_delay_max_ms": 0.0,
+          "sc_drop_queue": 0,
+          "saw_disconnected": false
+        },
+        "udpbh_t1000_q3000_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 3.35,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.45
+        },
+        "udpbh_t1500_q4000_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 3.69,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "udpbh_t1800_q4500_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 4.24,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.44
+        },
+        "udpbh_t2000_q5000_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 4.27,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "udpbh_base_t250_q1500_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "250",
+            "connect.quicTimeoutMillis": "1500"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 2.62,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.42
+        },
+        "udpbh_t1000_q3000_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 3.32,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.45
+        },
+        "udpbh_t1500_q4000_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 3.83,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "udpbh_t1800_q4500_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 4.04,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.44
+        },
+        "udpbh_t2000_q5000_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 4.32,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.42
+        },
+        "udpbh_base_t250_q1500_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "250",
+            "connect.quicTimeoutMillis": "1500"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 2.5,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.45
+        },
+        "udpbh_t1000_q3000_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 3.29,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "udpbh_t1500_q4000_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 3.83,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.45
+        },
+        "udpbh_t1800_q4500_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 4.18,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "udpbh_t2000_q5000_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 4.4,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.42
+        },
+        "udpbh_base_t250_q1500_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "250",
+            "connect.quicTimeoutMillis": "1500"
+          },
+          "relay_cfg": {
+            "delay_ms": 30,
+            "jitter_ms": 5,
+            "loss": 0.0,
+            "udp_blackhole": true
+          },
+          "joined": true,
+          "join_s": 2.48,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "punch1_t1000_q3000_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.58,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.44
+        },
+        "punch1_t1500_q4000_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.12,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "punch1_t1800_q4500_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.59,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.42
+        },
+        "punch1_t2000_q5000_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.74,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "punch1_t1000_q3000_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.5,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "punch1_t1500_q4000_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.79,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.42
+        },
+        "punch1_t1800_q4500_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.47,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.44
+        },
+        "punch1_t2000_q5000_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.62,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.42
+        },
+        "punch1_t1000_q3000_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.01,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "punch1_t1500_q4000_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.16,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.45
+        },
+        "punch1_t1800_q4500_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.84,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "punch1_t2000_q5000_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.06,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 1.02
+        },
+        "punch1_t1000_q3000_r4": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.51,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "punch1_t1500_q4000_r4": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.74,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch1_t1800_q4500_r4": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.97,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch1_t2000_q5000_r4": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.82,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "punch1_t1000_q3000_r5": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.64,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "punch1_t1500_q4000_r5": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.64,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch1_t1800_q4500_r5": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.76,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch1_t2000_q5000_r5": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.87,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.45
+        },
+        "punch1_t1000_q3000_r6": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.82,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.45
+        },
+        "punch1_t1500_q4000_r6": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.16,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch1_t1800_q4500_r6": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 3.85,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.42
+        },
+        "punch1_t2000_q5000_r6": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 1
+          },
+          "joined": true,
+          "join_s": 4.22,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "punch2_t1000_q3000_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 3.54,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "punch2_t1500_q4000_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.01,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "punch2_t1800_q4500_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.31,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "punch2_t2000_q5000_r1": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.59,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "punch2_t1000_q3000_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.09,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch2_t1500_q4000_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.1,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch2_t1800_q4500_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.21,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.45
+        },
+        "punch2_t2000_q5000_r2": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.14,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "punch2_t1000_q3000_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 3.65,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.45
+        },
+        "punch2_t1500_q4000_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.52,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.43
+        },
+        "punch2_t1800_q4500_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.72,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch2_t2000_q5000_r3": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.13,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.47
+        },
+        "punch2_t1000_q3000_r4": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1000",
+            "connect.quicTimeoutMillis": "3000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 3.56,
+          "transport": "Keel_TCP",
+          "leave_ok": true,
+          "leave_s": 0.46
+        },
+        "punch2_t1500_q4000_r4": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1500",
+            "connect.quicTimeoutMillis": "4000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 3.76,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch2_t1800_q4500_r4": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "1800",
+            "connect.quicTimeoutMillis": "4500"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 4.1,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.41
+        },
+        "punch2_t2000_q5000_r4": {
+          "kind": "handshake",
+          "client_cfg": {
+            "quic.resumeGraceSeconds": "0",
+            "connect.tcpDelayMillis": "2000",
+            "connect.quicTimeoutMillis": "5000"
+          },
+          "relay_cfg": {
+            "delay_ms": 50,
+            "jitter_ms": 25,
+            "loss": 0.02,
+            "cs_drop_next": 2
+          },
+          "joined": true,
+          "join_s": 3.86,
+          "transport": "QUIC",
+          "leave_ok": true,
+          "leave_s": 0.41
+        }
+      },
+      "log_errors": []
+    },
+    "g2_bh": {
+      "scenarios": {
+        "bh_12s_a": {
+          "kind": "blackhole",
+          "blackhole_s": 12,
+          "joined": true,
+          "join_s": 3.02,
+          "transport_before": "QUIC",
+          "saw_disconnected": false,
+          "screens_seen": [
+            "gui=none"
+          ],
+          "survived": true,
+          "resumptions_delta": 1,
+          "flow_resumed_after_off_s": 1.01,
+          "transport_after": "QUIC"
+        },
+        "bh_12s_b": {
+          "kind": "blackhole",
+          "blackhole_s": 12,
+          "joined": true,
+          "join_s": 2.61,
+          "transport_before": "QUIC",
+          "saw_disconnected": false,
+          "screens_seen": [
+            "gui=none"
+          ],
+          "survived": true,
+          "resumptions_delta": 1,
+          "flow_resumed_after_off_s": 1.3,
+          "transport_after": "QUIC"
+        },
+        "bh_15s": {
+          "kind": "blackhole",
+          "blackhole_s": 15,
+          "joined": true,
+          "join_s": 2.49,
+          "transport_before": "QUIC",
+          "saw_disconnected": false,
+          "screens_seen": [
+            "gui=none"
+          ],
+          "survived": true,
+          "resumptions_delta": 1,
+          "flow_resumed_after_off_s": 1.09,
+          "transport_after": "QUIC"
+        },
+        "bh_17s": {
+          "kind": "blackhole",
+          "blackhole_s": 17,
+          "joined": true,
+          "join_s": 2.33,
+          "transport_before": "QUIC",
+          "saw_disconnected": false,
+          "screens_seen": [
+            "gui=none"
+          ],
+          "survived": true,
+          "resumptions_delta": 1,
+          "flow_resumed_after_off_s": 2.09,
+          "transport_after": "QUIC"
+        }
+      },
+      "log_errors": []
+    }
+  },
+  "fatal": null,
+  "leftover": []
+}

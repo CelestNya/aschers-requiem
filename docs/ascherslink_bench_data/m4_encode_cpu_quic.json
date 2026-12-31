@@ -1,0 +1,40 @@
+{
+  "method": "Keel built-in ChunkStats.transformNanos() delta divided by Host JVM process CPU time delta (OperatingSystemMXBean.getProcessCpuTime)",
+  "joined": true,
+  "setvd_check": "OK transformNs=0 packets=0 savedB=0 nSess=1 sess=QUIC:0/0; procCpuNs=232421875000 wallNs=763251813190600",
+  "pass1_first_tour": {
+    "label": "first_tour_13hops",
+    "wall_s": 26.073,
+    "hops_issued": 13,
+    "delta_transform_ns": 0,
+    "delta_encode_packets": 0,
+    "delta_proc_cpu_ns": 26515625000,
+    "transform_time_sum_seconds": 0.0,
+    "proc_cpu_time_seconds": 26.516,
+    "encode_share_of_proc_cpu_pct": 0.0,
+    "encode_mean_cores_occupied": 0.0,
+    "proc_mean_cores_used": 1.017,
+    "vanilla_rx_mb": 5.42,
+    "stream_rx_mb": 4.79,
+    "transport_end": "QUIC",
+    "stall_raw": "OK count=0 maxMs=0 ::"
+  },
+  "pass2_revisit_tour": {
+    "label": "revisit_tour_13hops",
+    "wall_s": 26.104,
+    "hops_issued": 13,
+    "delta_transform_ns": 0,
+    "delta_encode_packets": 0,
+    "delta_proc_cpu_ns": 20015625000,
+    "transform_time_sum_seconds": 0.0,
+    "proc_cpu_time_seconds": 20.016,
+    "encode_share_of_proc_cpu_pct": 0.0,
+    "encode_mean_cores_occupied": 0.0,
+    "proc_mean_cores_used": 0.767,
+    "vanilla_rx_mb": 6.02,
+    "stream_rx_mb": 5.37,
+    "transport_end": "QUIC",
+    "stall_raw": "OK count=0 maxMs=0 ::"
+  },
+  "leftover_procs": []
+}

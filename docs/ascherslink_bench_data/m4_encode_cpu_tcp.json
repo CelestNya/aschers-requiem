@@ -1,0 +1,28 @@
+{
+  "relay": "udp_blackhole=True, sc_rate=8Mbps, cs_rate=20Mbps, delay=20ms",
+  "client_qstats": "OK transport=Keel_TCP optimized=true firstChunkMs=673 streamRx=540826 vanillaRx=664702 chunkPkts=0 chunkBytes=0 csHits=0 csPersHits=0 csSavedB=0",
+  "before": "OK transformNs=0 packets=0 savedB=0 nSess=1 sess=Keel TCP:0/0; procCpuNs=266187500000 wallNs=763491080454800",
+  "tcp_window": {
+    "wall_s": 24.031,
+    "hops": 16,
+    "delta_transform_ns": 0,
+    "delta_encode_packets": 0,
+    "delta_proc_cpu_ns": 21375000000,
+    "transform_s": 0.0,
+    "proc_cpu_s": 21.375,
+    "encode_share_of_proc_cpu_pct": 0.0,
+    "encode_mean_cores": 0.0,
+    "vanilla_rx_mb": 6.95,
+    "transport_end": "Keel_TCP",
+    "host_after": {
+      "transformNs": 0,
+      "packets": 0,
+      "savedB": 0,
+      "nSess": 1,
+      "sess": "Keel",
+      "procCpuNs": 287718750000,
+      "wallNs": 763515276652400
+    }
+  },
+  "leftover_procs": []
+}
