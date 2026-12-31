@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack_name": "灰烬余晖",
-  "target_version": "v0.4.3-ascherslink-perf",
+  "target_version": "v0.4.3",
   "base": {
     "version": "v0.4.2-perf",
     "zip_name": "aschers-requiem-v0.4.2-perf.zip",
@@ -46,6 +46,6 @@
     "fastchunkcodec",
     "keel"
   ],
-  "output_zip_name": "aschers-requiem-v0.4.3-ascherslink-perf-cf.zip",
-  "expected_output_sha256": "fbe08b72511404bad60c79ae7fd69c449170a14726977b670e11eb018700a2c6"
+  "output_zip_name": "aschers-requiem-v0.4.3-cf.zip",
+  "expected_output_sha256": "79fe6e8ef6720f64f6060d4ab63e36635ded4e8f9192551a5294306efc658d1c"
 }

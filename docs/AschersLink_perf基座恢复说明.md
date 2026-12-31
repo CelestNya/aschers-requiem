@@ -28,11 +28,11 @@
 - **移除**：`AschersRequiem-NetFix-1.0.jar`（网络栈被替换）、`fastchunkcodec-1.0.jar`（libdeflate 已内置进 AschersLink）。
 - **加入**：`ascherslink-0.1.0+1.7.10-forge.jar`（SHA-256 `3115ae3d...`，子模块钉在 `55e181b`）。
 - **新增 `required_mods` 正向硬门**：显式列出 Lumi 与 TickIndex 的文件名和 SHA-256，构建时缺一即报错、哈希不符即报错（本次故意删掉 Lumi、篡改 Lumi 字节、改用官方非 perf zip 三种反向测试均验证拦截成功）。
-- **目标版本**：`v0.4.3-ascherslink-perf`，共 **34 个模组 jar**。
-- **输出 zip**：`aschers-requiem-v0.4.3-ascherslink-perf-cf.zip`
-  - 大小：115,237,978 B
+- **目标版本**：`v0.4.3`，共 **34 个模组 jar**。
+- **输出 zip**：`aschers-requiem-v0.4.3-cf.zip`
+  - 大小：115,237,956 B
   - 条目数：187
-  - SHA-256：`fbe08b72511404bad60c79ae7fd69c449170a14726977b670e11eb018700a2c6`
+  - SHA-256：`79fe6e8ef6720f64f6060d4ab63e36635ded4e8f9192551a5294306efc658d1c`
   - 可复现性：两次独立临时目录构建 SHA-256 完全一致。
 
 ## 3. 本次验收结果（全部通过）
