@@ -114,3 +114,9 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
   ```
 
 - **用完移除**：用 `git -C <主仓路径> worktree remove D:/Projects/worktrees/<目录>` 标准移除（不要直接删文件夹；若已手删，执行一次 `git worktree prune` 清理登记）。
+
+## 当前状态对齐（2027-01-01 22:50）
+
+- 整合包主仓 `D:\Projects\aschers-requiem\pack` 当前 HEAD `287c313`，`pack-recipe.json` 与 `vendor/AschersLink` 仍钉 AschersLink `55e181b` / jar SHA256 `3115ae3d…`、README 仍要求 Java 8；**这些是本仓尚未更新的真实状态，不是笔误**，更新待批准。
+- 模组主线已前进到 `311eb65`（JDK21/lwjgl3ify + Netty 4.1.93 + 四 feat + 上游 Keel `fa00330`），新 jar SHA256 `668f8888…bcee`、大小 1,929,633 B。整合包配方、子模块钉版、jar 哈希、库层 4.1 资产与 Java 运行时要求需等用户批准后才更新并重打包回归；在此之前**不要拿本仓 README/配方描述当模组主线现状**。
+- **移交总索引**：`D:\Projects\aschers-requiem\docs\INDEX.md`；全部手尾留档：`D:\Projects\aschers-requiem\docs\HANDOFF_2027-01-02.md`；会话过程时间线：`mc_opt\HANDOFF.md`。

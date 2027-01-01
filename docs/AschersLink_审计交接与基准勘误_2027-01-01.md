@@ -136,3 +136,9 @@
 - **上游 `LeHon-HCl/aschers-requiem`**：原 PR #1 已于 2027-01-01 **主动撤回关闭（CLOSED）**，上游分支与文件零改动。待本 fork 内整理与代码审计完成、复测达标后再评估是否重新向上游提 PR。
 - **本 fork `CelestNya/aschers-requiem`**：默认分支 `main` 为定制版配方与文档主线（已包含原 `feat/ascherslink` 的提交，并在根目录新增 `pack-recipe.json` 配方文件；后续整理已在 `vendor/AschersLink` 加入指向 `CelestNya/Keel.git` 的子模块并钉在 `55e181b`，与独立目录 `mod/`（原 `keel-fork`）的审计 checkout 互不影响）。候选预发布 `v0.4.3-ascherslink`（tag 指向 `55b2e7a`，该提交为 `main` 祖先）与 zip 资产保留在 fork Releases 供内测下载，SHA-256 不变。
 - **模组 fork `CelestNya/Keel`**：远端分支 `ascherslink-1.7.10` 为 `55e181b`（与本地 `mod/`（原 `keel-fork`）一致，未改动）。注意本地 `mod/` 的 remote 命名：`origin` 指向上游作者 `chaoji233/Keel`（已本地禁用 push），我们自己的 fork remote 名为 `celestnya`。
+
+## 当前状态对齐（2027-01-01 22:50）
+
+- 整合包主仓 `D:\Projects\aschers-requiem\pack` 当前 HEAD `287c313`，`pack-recipe.json` 与 `vendor/AschersLink` 仍钉 AschersLink `55e181b` / jar SHA256 `3115ae3d…`、README 仍要求 Java 8；**这些是本仓尚未更新的真实状态，不是笔误**，更新待批准。
+- 模组主线已前进到 `311eb65`（JDK21/lwjgl3ify + Netty 4.1.93 + 四 feat + 上游 Keel `fa00330`），新 jar SHA256 `668f8888…bcee`、大小 1,929,633 B。整合包配方、子模块钉版、jar 哈希、库层 4.1 资产与 Java 运行时要求需等用户批准后才更新并重打包回归；在此之前**不要拿本仓 README/配方描述当模组主线现状**。
+- **移交总索引**：`D:\Projects\aschers-requiem\docs\INDEX.md`；全部手尾留档：`D:\Projects\aschers-requiem\docs\HANDOFF_2027-01-02.md`；会话过程时间线：`mc_opt\HANDOFF.md`。
