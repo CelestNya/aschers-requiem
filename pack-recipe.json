@@ -31,11 +31,11 @@
   "add_mods": [
     {
       "file": "ascherslink-0.1.0+1.7.10-forge.jar",
-      "sha256": "3115ae3db20ca8da0b5d38e0bcaecf12b97e21e74f45cb1557b9a88f546add85",
-      "bytes": 1799040,
+      "sha256": "822dd337bb7befe0a015bb38482a83959e39ccf18b803df609aeb96339f39148",
+      "bytes": 1802577,
       "source_repo": "CelestNya/Keel",
       "source_ref": "ascherslink-1.7.10",
-      "source_commit": "55e181bb30755e70281001c52813ae942a42f919",
+      "source_commit": "3581c49b6304376c77a8b4f6441fd19fb30a4b3f",
       "submodule_path": "vendor/AschersLink",
       "jar_url": null
     }
@@ -47,5 +47,5 @@
     "keel"
   ],
   "output_zip_name": "aschers-requiem-v0.4.3-cf.zip",
-  "expected_output_sha256": "79fe6e8ef6720f64f6060d4ab63e36635ded4e8f9192551a5294306efc658d1c"
+  "expected_output_sha256": "58a976b6ec466a50bb00fa08e41463d5af7014d46826b93a50188413da155695"
 }
