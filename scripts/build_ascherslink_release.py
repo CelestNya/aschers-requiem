@@ -23,6 +23,7 @@ import html
 import json
 import os
 import shutil
+import re
 import subprocess
 import tempfile
 import time
@@ -38,6 +39,58 @@ def sha256_file(path):
         for chunk in iter(lambda: f.read(1 << 20), b''):
             h.update(chunk)
     return h.hexdigest()
+
+
+SHA256_RE = re.compile(r'^[0-9a-fA-F]{64}$')
+
+
+def require_sha256(value, label):
+    """Reject absent, empty or malformed checksums (--no-verify-output-hash must not bypass inputs)."""
+    if not isinstance(value, str) or not SHA256_RE.fullmatch(value.strip()):
+        raise SystemExit(f'{label}: a non-empty 64-hex-character sha256 is required, got {value!r}')
+    return value.strip().lower()
+
+
+def repo_relative(path, repo_root, label):
+    """Resolve a recipe-local input relative to the repository root, not the process cwd."""
+    if not isinstance(path, str) or not path.strip():
+        raise SystemExit(f'{label}: missing path')
+    candidate = path if os.path.isabs(path) else os.path.join(repo_root, path.replace('/', os.sep))
+    resolved = os.path.realpath(candidate)
+    root = os.path.realpath(repo_root)
+    if os.path.commonpath([root, resolved]) != root:
+        raise SystemExit(f'{label}: path escapes the repository root: {path}')
+    return resolved
+
+
+def safe_child(base_dir, relative, label):
+    """Join a recipe-supplied relative target and refuse absolute paths or '..' escapes."""
+    if not isinstance(relative, str) or not relative.strip():
+        raise SystemExit(f'{label}: empty relative destination')
+    normalized = relative.replace('\\', '/')
+    if os.path.isabs(normalized) or normalized.startswith('/') or re.match(r'^[A-Za-z]:', normalized):
+        raise SystemExit(f'{label}: absolute destination not allowed: {relative}')
+    parts = [p for p in normalized.split('/') if p not in ('', '.')]
+    if any(p == '..' for p in parts) or not parts:
+        raise SystemExit(f'{label}: destination may not contain .. or be empty: {relative}')
+    base_abs = os.path.realpath(base_dir)
+    target = os.path.realpath(os.path.join(base_abs, *parts))
+    if os.path.commonpath([base_abs, target]) != base_abs or target == base_abs:
+        raise SystemExit(f'{label}: destination escapes {base_abs}: {relative}')
+    return target, '/'.join(parts)
+
+
+def snapshot_verified(source, expected, label, snapshot_dir):
+    """Copy once into a private staging snapshot and hash the copied bytes."""
+    expected = require_sha256(expected, label)
+    name = os.path.basename(source)
+    snap = tempfile.mkdtemp(prefix='al_input_', dir=snapshot_dir)
+    target = os.path.join(snap, name)
+    shutil.copyfile(source, target)
+    actual = sha256_file(target)
+    if actual != expected:
+        raise SystemExit(f'{label}: SHA-256 mismatch after snapshot: {actual} != {expected}')
+    return target, actual
 
 
 def verify_submodule_head(repo_root, al_entry, skip=False):
@@ -76,8 +129,8 @@ def verify_required_mods(mods_dir, jars, required_mods):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--recipe', default=os.path.join(REPO_ROOT, 'pack-recipe.json'))
-    ap.add_argument('--base-zip', default=None, help='Upstream base CF zip path (default: recipe base.zip_name in cwd)')
-    ap.add_argument('--al-jar', default=None, help='AschersLink jar path (default: recipe add_mods[0].file in cwd)')
+    ap.add_argument('--base-zip', default=None, help='Upstream base CF zip path (default: recipe base.zip_name under the repository root)')
+    ap.add_argument('--al-jar', default=None, help='AschersLink jar path (default: recipe add_mods[0].file under the repository root)')
     ap.add_argument('--expected-al-sha256', default=None, help='Override expected AschersLink SHA-256')
     ap.add_argument('--out-dir', default=None)
     ap.add_argument('--out-zip', default=None)
@@ -103,7 +156,9 @@ def main():
 
     sub_head_state = verify_submodule_head(REPO_ROOT, al_entry, args.skip_submodule_check)
 
-    base_zip = args.base_zip or recipe['base']['zip_name']
+    # Recipe-local inputs (pack_inputs/, fallback jar) resolve against the repository
+    # root so invoking the script from any working directory behaves identically.
+    base_zip = args.base_zip or repo_relative(recipe['base']['zip_name'], REPO_ROOT, 'base zip')
     if args.al_jar:
         al_jar = args.al_jar
     elif al_entry.get('jar_url'):
@@ -111,7 +166,7 @@ def main():
         al_jar = os.path.join(dl_dir, add_mod_name)
         urllib.request.urlretrieve(al_entry['jar_url'], al_jar)
     else:
-        al_jar = al_entry['file']
+        al_jar = repo_relative(al_entry['file'], REPO_ROOT, 'AschersLink jar')
     expected_al_sha = args.expected_al_sha256 or al_entry['sha256']
     out_dir = args.out_dir or os.path.join('./build', version)
     out_zip = args.out_zip or os.path.join('./build', recipe['output_zip_name'])
@@ -125,34 +180,42 @@ def main():
     if al_sha != expected_al_sha:
         raise SystemExit(f'AschersLink jar SHA-256 mismatch: {al_sha} != {expected_al_sha}')
 
-    replacement_mods = list(recipe.get('replacement_mods') or [])
-    extra_overrides = list(recipe.get('extra_overrides') or [])
-    replacements = []
-    for item in replacement_mods:
-        src = item.get('local_path') or item['file']
-        if not os.path.isfile(src):
-            raise SystemExit(f"Replacement mod input missing: {src}")
-        actual = sha256_file(src)
-        expected = item.get('sha256')
-        if expected and actual != expected:
-            raise SystemExit(f"Replacement mod SHA-256 mismatch for {item['file']}: {actual} != {expected}")
-        replacements.append((item['file'], src, actual))
-    extras = []
-    for item in extra_overrides:
-        src = item.get('local_path')
-        rel = item.get('path')
-        if not src or not rel or not os.path.isfile(src):
-            raise SystemExit(f"Extra override input missing: {item}")
-        actual = sha256_file(src)
-        expected = item.get('sha256')
-        if expected and actual != expected:
-            raise SystemExit(f"Extra override SHA-256 mismatch for {rel}: {actual} != {expected}")
-        extras.append((rel.replace('\\', '/'), src, actual))
-
     parent = os.path.dirname(os.path.abspath(out_dir))
     os.makedirs(parent, exist_ok=True)
     stage = tempfile.mkdtemp(prefix='al_rel_stage_', dir=parent)
+    snapshots = tempfile.mkdtemp(prefix='al_inputs_', dir=parent)
     try:
+        replacement_mods = list(recipe.get('replacement_mods') or [])
+        extra_overrides = list(recipe.get('extra_overrides') or [])
+        replacements = []
+        for item in replacement_mods:
+            raw_src = item.get('local_path') or item['file']
+            src = repo_relative(raw_src, REPO_ROOT, 'replacement mod')
+            if not os.path.isfile(src):
+                raise SystemExit(f"Replacement mod input missing: {raw_src}")
+            expected = require_sha256(item.get('sha256'), f"replacement mod {item.get('file')}")
+            snap, actual = snapshot_verified(src, expected, f"replacement mod {item.get('file')}", snapshots)
+            replacements.append((item['file'], snap, actual))
+        extras = []
+        for item in extra_overrides:
+            raw_src = item.get('local_path')
+            rel = item.get('path')
+            if not raw_src or not rel:
+                raise SystemExit(f"Extra override input missing: {item}")
+            src = repo_relative(raw_src, REPO_ROOT, 'extra override')
+            if not os.path.isfile(src):
+                raise SystemExit(f"Extra override input missing: {raw_src}")
+            expected = require_sha256(item.get('sha256'), f"extra override {rel}")
+            snap, actual = snapshot_verified(src, expected, f"extra override {rel}", snapshots)
+            extras.append((rel.replace('\\', '/'), snap, actual))
+
+        # Validate every destination before creating directories or copying anything.
+        replacements = [(name, safe_child(os.path.join(stage, 'overrides', 'mods'), name,
+                                         f"replacement mod {name}")[0], src, actual)
+                        for name, src, actual in replacements]
+        extras = [(rel, safe_child(stage, rel, f"extra override {rel}")[0], src, actual)
+                  for rel, src, actual in extras]
+
         with zipfile.ZipFile(base_zip) as z:
             z.extractall(stage)
 
@@ -163,12 +226,11 @@ def main():
                 raise SystemExit(f'{rm_name} not found in base zip mods')
             os.remove(old_path)
         shutil.copy2(al_jar, os.path.join(mods_dir, add_mod_name))
-        for name, src, _actual in replacements:
-            shutil.copy2(src, os.path.join(mods_dir, name))
-        for rel, src, _actual in extras:
-            target = os.path.join(stage, rel)
+        for name, target, src, _actual in replacements:
+            shutil.copyfile(src, target)
+        for rel, target, src, _actual in extras:
             os.makedirs(os.path.dirname(target), exist_ok=True)
-            shutil.copy2(src, target)
+            shutil.copyfile(src, target)
 
         jars = sorted(f for f in os.listdir(mods_dir) if f.lower().endswith('.jar'))
         verify_required_mods(mods_dir, jars, recipe.get('required_mods') or [])
@@ -202,48 +264,54 @@ def main():
         with open(os.path.join(stage, 'modlist.html'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(ml)
 
-        if os.path.exists(out_dir):
-            bak = out_dir + '.bak_' + time.strftime('%Y%m%d_%H%M%S')
-            os.rename(out_dir, bak)
-            print('existing out-dir moved to', bak)
-        os.rename(stage, out_dir)
-        stage = None
-
+        # Build and verify the zip from the private staging tree before publishing
+        # either the output directory or the zip. A bad output hash must leave
+        # no unverified release artifact behind.
         tmp_zip = out_zip + '.tmp'
         n_entries = 0
         with zipfile.ZipFile(tmp_zip, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-            for dp, dn, fn in os.walk(out_dir):
+            for dp, dn, fn in os.walk(stage):
                 dn.sort()
                 fn.sort()
                 for name in fn:
                     p = os.path.join(dp, name)
-                    arc = os.path.relpath(p, out_dir).replace(os.sep, '/')
+                    arc = os.path.relpath(p, stage).replace(os.sep, '/')
                     zi = zipfile.ZipInfo(arc, date_time=(1980, 1, 1, 0, 0, 0))
                     zi.compress_type = zipfile.ZIP_DEFLATED
                     zi.external_attr = (0o644 & 0xFFFF) << 16
                     with open(p, 'rb') as f:
                         z.writestr(zi, f.read(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
                     n_entries += 1
-        os.replace(tmp_zip, out_zip)
-        zsha = sha256_file(out_zip)
+        zsha = sha256_file(tmp_zip)
         expected_out_sha = recipe.get('expected_output_sha256')
         hash_ok = (not expected_out_sha) or (zsha == expected_out_sha)
+        if expected_out_sha and not hash_ok and not args.no_verify_output_hash:
+            os.remove(tmp_zip)
+            raise SystemExit(
+                f'Output zip SHA-256 differs from recipe: {zsha} != {expected_out_sha}. '
+                'If inputs were intentionally changed, update pack-recipe.json or pass --no-verify-output-hash.')
+
+        if os.path.exists(out_dir):
+            bak = out_dir + '.bak_' + time.strftime('%Y%m%d_%H%M%S')
+            os.rename(out_dir, bak)
+            print('existing out-dir moved to', bak)
+        os.rename(stage, out_dir)
+        stage = None
+        os.replace(tmp_zip, out_zip)
         with open(out_zip + '.sha256.txt', 'w', encoding='utf-8') as f:
             f.write(f'{zsha}  {os.path.basename(out_zip)}\n')
         print(json.dumps({
             'zip': out_zip, 'zip_bytes': os.path.getsize(out_zip), 'zip_sha256': zsha,
             'matches_recipe_expected_sha256': hash_ok,
             'entries': n_entries, 'mod_jars': len(jars), 'al_jar_sha256': al_sha,
-            'replacement_mods': [name for name, _s, _h in replacements],
-            'extra_overrides': [rel for rel, _s, _h in extras],
+            'replacement_mods': [name for name, _t, _s, _h in replacements],
+            'extra_overrides': [rel for rel, _t, _s, _h in extras],
             'base_zip_sha256': base_sha, 'recipe_version': version,
             'submodule_head_check': sub_head_state,
         }, ensure_ascii=False, indent=2))
-        if expected_out_sha and not hash_ok and not args.no_verify_output_hash:
-            raise SystemExit(
-                f'Output zip SHA-256 differs from recipe: {zsha} != {expected_out_sha}. '
-                'If inputs were intentionally changed, update pack-recipe.json or pass --no-verify-output-hash.')
     finally:
+        if snapshots and os.path.isdir(snapshots):
+            shutil.rmtree(snapshots, ignore_errors=True)
         if stage and os.path.isdir(stage):
             print('WARN leftover stage dir (not auto-deleted to avoid bulk-delete guard):', stage)
 
