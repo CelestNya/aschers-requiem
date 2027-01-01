@@ -31,11 +31,11 @@
   "add_mods": [
     {
       "file": "ascherslink-0.1.0+1.7.10-forge.jar",
-      "sha256": "4c835e216f6aa62490ea95c93c8e194ad26a46a62815fe0247dcb8721b4470e7",
-      "bytes": 1937648,
+      "sha256": "889dfa15a9f7a7f377ee788997c720ca7c0aace2cbf28b2dbbacf2e23aa7cdaf",
+      "bytes": 1939472,
       "source_repo": "CelestNya/Keel",
       "source_ref": "fix/mainline-jdk21-review",
-      "source_commit": "d537e2fbb1018cdf3cc9570635523fe0c72ef2f4",
+      "source_commit": "b7761b6da080c28364f524f3a3407d8e161788fc",
       "submodule_path": "vendor/AschersLink",
       "jar_url": null
     }
@@ -67,5 +67,5 @@
     }
   ],
   "output_zip_name": "aschers-requiem-v0.4.3-cf.zip",
-  "expected_output_sha256": "cf1152d1f0a84d8b7b9f0a75152168f50aa89e3e9fb3a06e015e09622ca31627"
+  "expected_output_sha256": "d378d47d71b3578158168ee32b749c2efb99e48f9e0fd995e7fd9b01a357e856"
 }
