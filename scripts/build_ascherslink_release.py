@@ -9,7 +9,10 @@ same inputs reproduce the exact expected_output_sha256.
 Only logical changes to the base zip:
   1. remove_mods deleted from overrides/mods/
   2. add_mods copied into overrides/mods/
-  3. manifest.json version updated + modlist.html regenerated
+  3. replacement_mods (opt-in recipe field) overwrite extra perf jars in overrides/mods/
+  4. extra_overrides (opt-in recipe field) add/overwrite extra files under overrides/
+     (for example the JDK21 jvmdowngrader-17 dependency cache under overrides/falsepattern/)
+  5. manifest.json version updated + modlist.html regenerated
 No other overrides (configs, resourcepacks, shaderpacks, options.txt) are touched.
 CLI --base-zip / --al-jar / --out-dir / --out-zip override recipe defaults.
 Existing out-dir (if any) is renamed to a timestamped .bak_* folder, never deleted.
@@ -122,6 +125,30 @@ def main():
     if al_sha != expected_al_sha:
         raise SystemExit(f'AschersLink jar SHA-256 mismatch: {al_sha} != {expected_al_sha}')
 
+    replacement_mods = list(recipe.get('replacement_mods') or [])
+    extra_overrides = list(recipe.get('extra_overrides') or [])
+    replacements = []
+    for item in replacement_mods:
+        src = item.get('local_path') or item['file']
+        if not os.path.isfile(src):
+            raise SystemExit(f"Replacement mod input missing: {src}")
+        actual = sha256_file(src)
+        expected = item.get('sha256')
+        if expected and actual != expected:
+            raise SystemExit(f"Replacement mod SHA-256 mismatch for {item['file']}: {actual} != {expected}")
+        replacements.append((item['file'], src, actual))
+    extras = []
+    for item in extra_overrides:
+        src = item.get('local_path')
+        rel = item.get('path')
+        if not src or not rel or not os.path.isfile(src):
+            raise SystemExit(f"Extra override input missing: {item}")
+        actual = sha256_file(src)
+        expected = item.get('sha256')
+        if expected and actual != expected:
+            raise SystemExit(f"Extra override SHA-256 mismatch for {rel}: {actual} != {expected}")
+        extras.append((rel.replace('\\', '/'), src, actual))
+
     parent = os.path.dirname(os.path.abspath(out_dir))
     os.makedirs(parent, exist_ok=True)
     stage = tempfile.mkdtemp(prefix='al_rel_stage_', dir=parent)
@@ -136,6 +163,12 @@ def main():
                 raise SystemExit(f'{rm_name} not found in base zip mods')
             os.remove(old_path)
         shutil.copy2(al_jar, os.path.join(mods_dir, add_mod_name))
+        for name, src, _actual in replacements:
+            shutil.copy2(src, os.path.join(mods_dir, name))
+        for rel, src, _actual in extras:
+            target = os.path.join(stage, rel)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copy2(src, target)
 
         jars = sorted(f for f in os.listdir(mods_dir) if f.lower().endswith('.jar'))
         verify_required_mods(mods_dir, jars, recipe.get('required_mods') or [])
@@ -201,6 +234,8 @@ def main():
             'zip': out_zip, 'zip_bytes': os.path.getsize(out_zip), 'zip_sha256': zsha,
             'matches_recipe_expected_sha256': hash_ok,
             'entries': n_entries, 'mod_jars': len(jars), 'al_jar_sha256': al_sha,
+            'replacement_mods': [name for name, _s, _h in replacements],
+            'extra_overrides': [rel for rel, _s, _h in extras],
             'base_zip_sha256': base_sha, 'recipe_version': version,
             'submodule_head_check': sub_head_state,
         }, ensure_ascii=False, indent=2))

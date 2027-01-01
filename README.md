@@ -72,6 +72,9 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
   ```
 
   脚本默认读取根目录 `pack-recipe.json` 并校验基座 zip、AschersLink jar 和输出 zip 的 SHA-256。若你有意升级了输入内容导致输出哈希变化，先用 `--no-verify-output-hash` 构建拿到新哈希，再回填 `pack-recipe.json`。
+- **第二轮（2027-01-02）新增配方字段**：`replacement_mods` 用 `pack_inputs/mods/` 中的新 jar 替换基座自带模组（当前为 `tickindex-1.0.jar`，SHA-256 `6b84ddf5…713f`，preInit 默认不再运行重型 selfTest/预链接，诊断用 `-Dtickindex.selfTest=true`）；`extra_overrides` 把 `pack_inputs/falsepattern/` 的 JDK21 依赖缓存（`xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar` 及 `.sha512`）写入 `overrides/falsepattern/`（`downgraded-8` 仍保留）。`pack_inputs/` 与 `pack-recipe.json` 的 SHA-256 均为构建硬校验输入。
+- **输入来源**：`pack_inputs/mods/ascherslink-0.1.0+1.7.10-forge.jar` 对应 `vendor/AschersLink` @ `d537e2f`（PR #2 分支 `fix/mainline-jdk21-review`）的 `:platform:legacy:1.7.10-forge:build` 产物；`pack_inputs/mods/tickindex-1.0.jar` 为 TickIndexer 源码（工作机 `mc_opt/tickindex`，非 git 仓库）以 `python build.py` 重建的产物；`pack_inputs/falsepattern/` 两份文件来自 JDK21 实机 DepLoader 缓存并经 `.sha512` 校验。
+- **JDK21 库层仍未进包**：本配方只完成模组、TickIndexer 与 `downgraded-17` 缓存更新；`lwjgl3ify-3.1.3.jar`、Netty 4.1.93 分模块、`netty41_shim` 与 JVM 参数尚未写入发布包（HANDOFF 待批准项 #2）。裸 JDK21 冷启动当前仍会报 `Pack200` 缺失/旧 Netty 4.0 加载；完整验收需使用含这些库层的 JDK21 启动夹具。
 - **分支约定**：`main` 为本 fork 定制版配方与文档主线；`upstream` remote 仅用于只读跟踪上游，已在本地配置禁止向 `upstream` 推送（push URL 设为 `DISABLED`）。
 - **文档入口**：
   - perf 基座恢复与失误勘误（必读）：`docs/AschersLink_perf基座恢复说明.md`
