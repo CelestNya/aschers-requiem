@@ -24,18 +24,18 @@
     },
     {
       "file": "tickindex-1.0.jar",
-      "sha256": "85ab5905ef9bb24bd443834dc4803afcbd443554ae3d5b35c2c4183c96f3e242",
-      "reason": "perf 包既有计划刻调度/空间索引优化，不属于 AschersLink 合并范围，必须保留（注：默认 budget=true，工业档收益尚未验证）"
+      "sha256": "6b84ddf5fa45126e29e771c61ffa944a4931186e10b0255a213047b5e8e9713f",
+      "reason": "perf 包既有计划刻调度/空间索引优化，不属于 AschersLink 合并范围，必须保留（第二轮：preInit 默认跳过重型 selfTest 与预链接，需 -Dtickindex.selfTest=true 才运行完整自测；默认 budget=true，工业档收益尚未验证）"
     }
   ],
   "add_mods": [
     {
       "file": "ascherslink-0.1.0+1.7.10-forge.jar",
-      "sha256": "668f8888abe1d09a5e9606d6e0159de517abdbefc57fa7a689a6871e117ebcee",
-      "bytes": 1929801,
+      "sha256": "889dfa15a9f7a7f377ee788997c720ca7c0aace2cbf28b2dbbacf2e23aa7cdaf",
+      "bytes": 1939472,
       "source_repo": "CelestNya/Keel",
-      "source_ref": "ascherslink-1.7.10",
-      "source_commit": "311eb65af716459af997aed4a9f2e9fa7e6c576f",
+      "source_ref": "fix/mainline-jdk21-review",
+      "source_commit": "b7761b6da080c28364f524f3a3407d8e161788fc",
       "submodule_path": "vendor/AschersLink",
       "jar_url": null
     }
@@ -45,6 +45,26 @@
     "netfix",
     "fastchunkcodec",
     "keel"
+  ],
+  "replacement_mods": [
+    {
+      "file": "tickindex-1.0.jar",
+      "local_path": "pack_inputs/mods/tickindex-1.0.jar",
+      "sha256": "6b84ddf5fa45126e29e771c61ffa944a4931186e10b0255a213047b5e8e9713f",
+      "reason": "第二轮：TickIndex 默认跳过 preInit 重型 selfTest/预链接（开关 -Dtickindex.selfTest=true）"
+    }
+  ],
+  "extra_overrides": [
+    {
+      "path": "overrides/falsepattern/xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar",
+      "local_path": "pack_inputs/falsepattern/xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar",
+      "sha256": "e835bad6a1879e72dfc027be13da4d4b25d49bdb3bdac2ed1cb80b933c6f7c9b"
+    },
+    {
+      "path": "overrides/falsepattern/xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar.sha512",
+      "local_path": "pack_inputs/falsepattern/xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar.sha512",
+      "sha256": "c53986a61074407663e25f290621f992a4ac3911a5a1e736ac60ac5e39f99489"
+    }
   ],
   "output_zip_name": "aschers-requiem-v0.4.3-pcl.zip",
   "expected_output_sha256": "b6b80904dbdd669869c44c1f6f694cac5d7ed7f2660c1365d03560902fe0c87e"

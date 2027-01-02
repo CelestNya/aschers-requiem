@@ -72,6 +72,10 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
   ```
 
   脚本默认读取根目录 `pack-recipe.json` 并校验基座 zip、AschersLink jar 和输出 zip 的 SHA-256。若你有意升级了输入内容导致输出哈希变化，先用 `--no-verify-output-hash` 构建拿到新哈希，再回填 `pack-recipe.json`。
+  - **输入与发布安全（2027-01-02）**：配方中的 `pack_inputs/` 路径与回退 jar 一律相对仓库根解析（可从任意 CWD 运行）；`replacement_mods`/`extra_overrides` 必须提供 64 位十六进制 `sha256`（即使 `--no-verify-output-hash` 也不会跳过输入校验），输入先复制到私有快照并校验快照字节；目标路径不得为绝对路径或包含 `..`；输出 zip 先校验 SHA-256，通过后才发布 `--out-dir` 与 zip。回归测试：`python -X utf8 -m unittest scripts.test_build_ascherslink_release`（9 项）。
+- **第二轮（2027-01-02）新增配方字段**：`replacement_mods` 用 `pack_inputs/mods/` 中的新 jar 替换基座自带模组（当前为 `tickindex-1.0.jar`，SHA-256 `6b84ddf5…713f`，preInit 默认不再运行重型 selfTest/预链接，诊断用 `-Dtickindex.selfTest=true`）；`extra_overrides` 把 `pack_inputs/falsepattern/` 的 JDK21 依赖缓存（`xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar` 及 `.sha512`）写入 `overrides/falsepattern/`（`downgraded-8` 仍保留）。`pack_inputs/` 与 `pack-recipe.json` 的 SHA-256 均为构建硬校验输入。
+- **输入来源**：`ascherslink-0.1.0+1.7.10-forge.jar` 由 `--al-jar` 传入，不提交进仓库，对应 `vendor/AschersLink` @ `b7761b6`（PR #2 分支 `fix/mainline-jdk21-review` 的 `:platform:legacy:1.7.10-forge:build` 产物，1,939,472 字节，SHA-256 `889dfa15…cdaf`）；`pack_inputs/mods/tickindex-1.0.jar` 为 TickIndexer 源码（工作机 `mc_opt/tickindex`，非 git 仓库）以 `python build.py` 重建的产物；`pack_inputs/falsepattern/` 两份文件来自 JDK21 实机 DepLoader 缓存并经 `.sha512` 校验。基座 `aschers-requiem-v0.4.2-perf.zip`（SHA-256 `dfa47c3f…8bef`）不随仓库分发，本轮曾从本机回收站恢复后放入 `runtime/jdk21_lab/base/` 作为构建输入。
+- **JDK21 库层交付形态**：`aschers-requiem-v0.4.3-pcl.zip` 为 PCL 普通压缩包单包，版本 JSON 与 Maven 库坐标已包含 JDK21 + RFB + lwjgl3ify 3.1.3 + Netty 4.1.93 全套；仅 3 个自建兼容件随包，标准库由 PCL 内建补库。本配方中的 `replacement_mods` / `extra_overrides` 也已纳入单包（TickIndex 瘦身与 `downgraded-17` 缓存）。
 - **分支约定**：`main` 为本 fork 定制版配方与文档主线；`upstream` remote 仅用于只读跟踪上游，已在本地配置禁止向 `upstream` 推送（push URL 设为 `DISABLED`）。
 - **文档入口**：
   - perf 基座恢复与失误勘误（必读）：`docs/AschersLink_perf基座恢复说明.md`
