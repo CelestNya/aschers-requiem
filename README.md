@@ -1,5 +1,7 @@
 # 灰烬余晖（Aschers' Requiem）
 
+> **Fork 提示（CelestNya/aschers-requiem）**：下方“上游原文”段保留 `v0.4.2-cf.zip` / Java 8 的旧说明，仅作上游版本历史。本 fork 当前发布 **`v0.4.3` PCL 单包（JDK21，34 个模组 jar）**，下载 [aschers-requiem-v0.4.3-pcl.zip](https://github.com/CelestNya/aschers-requiem/releases)；当前安装、构建与校验说明见下方「AschersLink 定制版」。「上游原文」以下到分隔线 `---` 为上游原文，不作改动。
+
 Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的核科技（HBM-NTM 1.0.27_X5896）为核心，搭配 HQM 任务书提供章节式引导。
 
 当前版本：**v0.4.2 · 序章 + 第一章 + 第二章 + 第三章体验版（联机优化与皮肤修复）**
@@ -57,25 +59,35 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 > 上面主体内容与上游 `LeHon-HCl/aschers-requiem` 原版 README 保持一致，避免上游更新 README 时产生冲突。本节说明本 fork 的定制版如何分发与构建。
 
 - **定位**：本 fork 是「在官方整合包基础上用 AschersLink 替换原 `AschersRequiem-NetFix-1.0.jar`」的**配方与构建仓**。按上游惯例，约 110 MB 的整合包 zip 属于构建产物，只发布在本 fork 的 [Releases](https://github.com/CelestNya/aschers-requiem/releases)，不提交进 git。
-- **当前候选版**：`v0.4.3`（基于 **`v0.4.2-perf`** 性能基座，完整保留 Lumi 与 TickIndex；FCC 的 libdeflate 已内置于 AschersLink，NetFix 被替换，共 34 个模组 jar）。
+- **当前候选版**：`v0.4.3` PCL 单包（基于 **`v0.4.2-perf`** 性能基座，完整保留 Lumi 与 TickIndex；FCC 的 libdeflate 已内置于 AschersLink，NetFix 被替换，共 34 个模组 jar；JDK21 + RFB + lwjgl3ify 3.1.3 + Netty 4.1.93 库层由 `PCL/Setup.ini` 与 Maven 坐标声明）。当前钉 AschersLink `b7761b6` / jar SHA-256 `889dfa15…cdaf`（1,939,472 B），输出 `aschers-requiem-v0.4.3-pcl.zip` 的预期 SHA-256 为 `b3df0a84…681b`。
   - 注意：旧预发布 `v0.4.3-ascherslink` 曾误用上游非 perf `v0.4.2` 基座导致丢失 Lumi/TickIndex，**已作废**，勘误与验收证据见 `docs/AschersLink_perf基座恢复说明.md`。
   - 上游 PR #1 已主动撤回，待本 fork 内整理与审计完成、实测达标后再评估是否向上游提交。
-- **配方文件**：根目录 `pack-recipe.json` 用文本明确记录基座上游 zip 的 SHA-256、移除/加入的模组、模组 jar 的来源 commit 与 SHA-256，以及预期输出 zip 的 SHA-256。
-- **可复现构建**（相同输入逐字节可复现，zip 条目时间戳固定）：
+- **配方文件**：根目录 `pack-recipe.json` 用文本明确记录基座上游 zip 的 SHA-256、移除/加入的模组、模组 jar 的来源 commit 与 SHA-256、`replacement_mods`/`extra_overrides` 的输入与哈希，以及预期输出 `aschers-requiem-v0.4.3-pcl.zip` 的 SHA-256。
+- **可复现构建（PCL 单包，当前交付）**：
 
   ```bash
-  python scripts/build_ascherslink_release.py \
+  python -X utf8 scripts/build_pcl_single_pack.py \
+    --lab-dir /path/to/mc_opt/jdk21_fork \
     --base-zip /path/to/aschers-requiem-v0.4.2-perf.zip \
     --al-jar /path/to/ascherslink-0.1.0+1.7.10-forge.jar \
-    --out-dir ./build/v0.4.3 \
-    --out-zip ./build/aschers-requiem-v0.4.3-cf.zip
+    --out-dir ./build/v0.4.3-pcl
   ```
 
-  脚本默认读取根目录 `pack-recipe.json` 并校验基座 zip、AschersLink jar 和输出 zip 的 SHA-256。若你有意升级了输入内容导致输出哈希变化，先用 `--no-verify-output-hash` 构建拿到新哈希，再回填 `pack-recipe.json`。
-  - **输入与发布安全（2027-01-02）**：配方中的 `pack_inputs/` 路径与回退 jar 一律相对仓库根解析（可从任意 CWD 运行）；`replacement_mods`/`extra_overrides` 必须提供 64 位十六进制 `sha256`（即使 `--no-verify-output-hash` 也不会跳过输入校验），输入先复制到私有快照并校验快照字节；目标路径不得为绝对路径或包含 `..`；输出 zip 先校验 SHA-256，通过后才发布 `--out-dir` 与 zip。回归测试：`python -X utf8 -m unittest scripts.test_build_ascherslink_release`（9 项）。
+  脚本读取根目录 `pack-recipe.json`，默认版本参考 JSON 为仓库内 `scripts/reference/pcl_single_pack_1.7.10.json`（不读取本机真实 PCL2 实例）。`--lab-dir` 可用环境变量 `PACK_PCL_LAB_DIR` 代替；`--base-zip`/`--al-jar` 默认相对整合包父目录的 `runtime/jdk21_lab/base/` 与 `dist/`，在独立 worktree 或其他机器请显式传入。基座 zip、AschersLink jar、`replacement_mods`、`extra_overrides`、lab 资产与参考 JSON 均先复制到私有快照再校验 SHA-256；`replacement_mods`/`extra_overrides` 的 `sha256` 必须为 64 位十六进制（`--no-verify-output-hash` 也不能跳过）；输入路径不得逃出仓库根，目标路径不得为绝对路径或含 `..`，`extra_overrides` 不得写入 `mods/`、`PCL/` 或版本 JSON/jar。
+
+  **逐字节复现要求 CPython 链接标准上游 zlib，而非 zlib-ng**：本机实测 Python 3.14.3 / zlib 1.3.2（msys2 `D:/Dev/msys2/ucrt64/bin/python.exe`）重建得到配方预期 `b3df0a84…681b`（129,651,256 B）；默认 Python 3.15 / zlib-ng 1.3.1.zlib-ng 会生成不同压缩流（`40fa1d17…3860`），脚本会报错并提示，且不发布 zip。仅需检查非发布构建时才加 `--no-verify-output-hash`。校验产物：`python -X utf8 scripts/verify_pcl_single_pack.py --zip <zip>`。回归测试：`python -X utf8 -m unittest scripts.test_build_ascherslink_release scripts.test_build_pcl_single_pack`（9 + 14 项）。
+- **历史/备用：CurseForge 格式构建器（`scripts/build_ascherslink_release.py`）**：2027-01-02 上午之前使用，输出 `-cf.zip`，脚本与 9 项回归仍保留。它把基座 `overrides/` 铺平并重写 `manifest.json`、`modlist.html`，**不能**用于产出当前 PCL 单包或校验其 `expected_output_sha256`；仅在有需要恢复 CF 格式时参考。命令示例：
+
+  ```bash
+  python -X utf8 scripts/build_ascherslink_release.py \
+    --base-zip /path/to/aschers-requiem-v0.4.2-perf.zip \
+    --al-jar /path/to/ascherslink-0.1.0+1.7.10-forge.jar \
+    --out-dir ./build/v0.4.3-cf \
+    --out-zip ./build/aschers-requiem-v0.4.3-cf.zip
+  ```
 - **第二轮（2027-01-02）新增配方字段**：`replacement_mods` 用 `pack_inputs/mods/` 中的新 jar 替换基座自带模组（当前为 `tickindex-1.0.jar`，SHA-256 `6b84ddf5…713f`，preInit 默认不再运行重型 selfTest/预链接，诊断用 `-Dtickindex.selfTest=true`）；`extra_overrides` 把 `pack_inputs/falsepattern/` 的 JDK21 依赖缓存（`xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar` 及 `.sha512`）写入 `overrides/falsepattern/`（`downgraded-8` 仍保留）。`pack_inputs/` 与 `pack-recipe.json` 的 SHA-256 均为构建硬校验输入。
 - **输入来源**：`ascherslink-0.1.0+1.7.10-forge.jar` 由 `--al-jar` 传入，不提交进仓库，对应 `vendor/AschersLink` @ `b7761b6`（PR #2 分支 `fix/mainline-jdk21-review` 的 `:platform:legacy:1.7.10-forge:build` 产物，1,939,472 字节，SHA-256 `889dfa15…cdaf`）；`pack_inputs/mods/tickindex-1.0.jar` 为 TickIndexer 源码（工作机 `mc_opt/tickindex`，非 git 仓库）以 `python build.py` 重建的产物；`pack_inputs/falsepattern/` 两份文件来自 JDK21 实机 DepLoader 缓存并经 `.sha512` 校验。基座 `aschers-requiem-v0.4.2-perf.zip`（SHA-256 `dfa47c3f…8bef`）不随仓库分发，本轮曾从本机回收站恢复后放入 `runtime/jdk21_lab/base/` 作为构建输入。
-- **JDK21 库层交付形态**：`aschers-requiem-v0.4.3-pcl.zip` 为 PCL 普通压缩包单包，版本 JSON 与 Maven 库坐标已包含 JDK21 + RFB + lwjgl3ify 3.1.3 + Netty 4.1.93 全套；仅 3 个自建兼容件随包，标准库由 PCL 内建补库。本配方中的 `replacement_mods` / `extra_overrides` 也已纳入单包（TickIndex 瘦身与 `downgraded-17` 缓存）。
+- **JDK21 库层交付形态**：`aschers-requiem-v0.4.3-pcl.zip` 为 PCL 普通压缩包单包（顶层 `versions/灰烬余晖/` 与 `libraries/`），版本 JSON 与 Maven 库坐标已包含 JDK21 + RFB + lwjgl3ify 3.1.3 + Netty 4.1.93 全套（77 个 `libraries`）；仅 3 个自建兼容件随包，标准库由 PCL 内建补库。`PCL/Setup.ini` 选择 Java `[21,22)`，`PCL/config.json` 设 `InstanceMigratedJava: true`，不打包 JDK。本配方中的 `replacement_mods` / `extra_overrides` 也已纳入单包（TickIndex 瘦身与 `downgraded-17` 缓存）。
 - **分支约定**：`main` 为本 fork 定制版配方与文档主线；`upstream` remote 仅用于只读跟踪上游，已在本地配置禁止向 `upstream` 推送（push URL 设为 `DISABLED`）。
 - **文档入口**：
   - perf 基座恢复与失误勘误（必读）：`docs/AschersLink_perf基座恢复说明.md`
@@ -91,13 +103,13 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 - **双保险固定版本**：
   1. 子模块钉死模组**源码 commit**（子模块绝不自动跟随模组分支更新）；
   2. `pack-recipe.json` 钉死实际装进整合包的 **jar 文件 SHA-256**（以及可选的 `jar_url`）。
-  - 构建脚本强制校验：子模块当前 HEAD 必须等于配方中的 `source_commit`，且打进 zip 的 jar 哈希等于配方中的 `sha256`，任一不符直接拒绝出包。
+  - 校验：CF 构建器强制校验子模块当前 HEAD 等于配方中的 `source_commit`；当前 PCL 构建器校验传入 `--al-jar` 的 jar 哈希等于配方 `sha256`、字节数等于 `bytes`（不检查子模块 HEAD，升级时需自行保证子模块与配方同步）。
 - **开发者拉取本仓**：用 `git clone --recursive https://github.com/CelestNya/aschers-requiem.git`；已 clone 的仓库执行一次 `git submodule update --init`。普通玩家只下载 Release 的整合包 zip，无需关心子模块。
 - **升级模组的标准流程（模组更新由整合包主动吸收）**：
   1. 模组在模组仓开发、验证并 push 到 `CelestNya/Keel`；定版打模组 tag（如 `al-0.2.0`），把测过的正式 jar 传到该 tag 的模组 Release 资产。
   2. 在本仓内执行 `cd vendor/AschersLink && git fetch origin && git checkout <新模组commit或tag>` 后回到仓库根目录。
   3. 更新 `pack-recipe.json` 里的 `source_commit`、jar `sha256`（若模组 Release 已上传 jar 则同时填 `jar_url`）和预期的 `target_version` / `expected_output_sha256`。
-  4. 跑 `scripts/build_ascherslink_release.py`（可加 `--no-verify-output-hash` 首次获取新 zip 哈希并回填配方），提交一个独立的“升级模组到 X” commit，打整合包 tag，把构建出的 zip 发到本仓 Release。
+  4. 跑 `scripts/build_pcl_single_pack.py --lab-dir <lab> ...`（可加 `--no-verify-output-hash` 首次获取新 zip 哈希并回填配方），提交一个独立的“升级模组到 X” commit，打整合包 tag，把构建出的 zip 发到本仓 Release。
 
 ### 建 worktree 的规范位置与命令
 
@@ -119,8 +131,8 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 
 - **用完移除**：用 `git -C <主仓路径> worktree remove D:/Projects/worktrees/<目录>` 标准移除（不要直接删文件夹；若已手删，执行一次 `git worktree prune` 清理登记）。
 
-## 当前状态对齐（2027-01-01 22:50）
+## 当前状态对齐（2027-01-02 10:35）
 
-- 整合包主仓 `D:\Projects\aschers-requiem\pack` 当前 HEAD `287c313`，`pack-recipe.json` 与 `vendor/AschersLink` 仍钉 AschersLink `55e181b` / jar SHA256 `3115ae3d…`、README 仍要求 Java 8；**这些是本仓尚未更新的真实状态，不是笔误**，更新待批准。
-- 模组主线已前进到 `311eb65`（JDK21/lwjgl3ify + Netty 4.1.93 + 四 feat + 上游 Keel `fa00330`），新 jar SHA256 `668f8888…bcee`、大小 1,929,633 B。整合包配方、子模块钉版、jar 哈希、库层 4.1 资产与 Java 运行时要求需等用户批准后才更新并重打包回归；在此之前**不要拿本仓 README/配方描述当模组主线现状**。
+- 本 fork 当前交付为 `v0.4.3` PCL 单包：`pack-recipe.json` 与 `vendor/AschersLink` 钉 AschersLink `b7761b6`（分支 `fix/mainline-jdk21-review`）/ jar SHA-256 `889dfa15…cdaf`（1,939,472 B）；输出 `aschers-requiem-v0.4.3-pcl.zip` 预期 SHA-256 `b3df0a84…681b`（129,651,256 B，194 条目、34 个模组 jar、77 个 `libraries`）；`PCL/Setup.ini` 选择 Java `[21,22)`，不再要求 Java 8。
+- 上面「上游原文」段（Java 8 / `v0.4.2-cf.zip`）仅为上游历史，旧 `-cf.zip` 构建流程标注为历史/备用。旧状态值 `55e181b` / `3115ae3d…` / `668f8888…`（旧 jar 字节数配方曾记 1,929,801 B、历史文档写 1,929,633 B，均属旧钉版）已被后续提交取代，不再代表当前状态。
 - **移交总索引**：`D:\Projects\aschers-requiem\docs\INDEX.md`；全部手尾留档：`D:\Projects\aschers-requiem\docs\HANDOFF_2027-01-02.md`；会话过程时间线：`mc_opt\HANDOFF.md`。
