@@ -2,9 +2,9 @@
 """Build the deterministic single-file PCL ordinary-zip pack (JDK21 + lwjgl3ify + Netty 4.1).
 
 Reads pack-recipe.json from the pack root (repo root is the parent of scripts/).
-All recipe inputs (base zip, AschersLink jar, replacement_mods, extra_overrides)
-are copied to a private snapshot and verified against their SHA-256 before
-anything is staged. External JDK21 delivery-lab assets and the vanilla version
+All recipe inputs (base zip, AschersLink jar, replacement_mods, extra_mods,
+extra_overrides) are copied to a private snapshot and verified against their
+SHA-256 before anything is staged. External JDK21 delivery-lab assets and the vanilla version
 reference JSON are snapshotted too; the real PCL2 instance is never read.
 
 Byte-exact output requires CPython linked against stock upstream zlib, not
@@ -39,12 +39,12 @@ REPO_ROOT = os.path.dirname(PACK_ROOT)
 DEFAULT_REF_JSON = os.path.join(PACK_ROOT, 'scripts', 'reference', 'pcl_single_pack_1.7.10.json')
 
 VER_NAME = '灰烬余晖'
-REMOVE_MODS = [
+DEFAULT_REMOVE_MODS = [
     'AschersRequiem-NetFix-1.0.jar',
     'fastchunkcodec-1.0.jar',
     'AschersRequiem-FullscreenFix-1.0.jar',
 ]
-FORBIDDEN = ('netfix', 'fastchunkcodec', 'keel', 'fullscreenfix')
+DEFAULT_FORBIDDEN = ('netfix', 'fastchunkcodec', 'keel', 'fullscreenfix')
 LOCAL_COMPAT = {
     'mojang_netty_1.8.8_no_bootstrap.jar': (
         'local.aschers:mojang-netty:1.8.8',
@@ -96,8 +96,13 @@ def repo_relative(path, repo_root, label):
     return resolved
 
 
-def safe_child(base_dir, relative, label):
-    """Join a recipe-supplied relative target and refuse absolute paths or '..' escapes."""
+WINDOWS_RESERVED_NAMES = frozenset(
+    {'con', 'prn', 'aux', 'nul'} | {'com%d' % i for i in range(1, 10)} | {'lpt%d' % i for i in range(1, 10)}
+)
+
+
+def validate_relative_parts(relative, label):
+    """Reject Windows aliases and device names before they can normalize into protected targets."""
     if not isinstance(relative, str) or not relative.strip():
         raise SystemExit('%s: empty relative destination' % label)
     normalized = relative.replace('\\', '/')
@@ -106,9 +111,23 @@ def safe_child(base_dir, relative, label):
     parts = [p for p in normalized.split('/') if p not in ('', '.')]
     if any(p == '..' for p in parts) or not parts:
         raise SystemExit('%s: destination may not contain .. or be empty: %s' % (label, relative))
+    for part in parts:
+        if ':' in part or any(ord(c) < 32 for c in part):
+            raise SystemExit('%s: invalid Windows path segment: %s' % (label, relative))
+        if part != part.rstrip('. ') or part.strip() != part:
+            raise SystemExit('%s: Windows alias (trailing dot/space) not allowed: %s' % (label, relative))
+        if part.split('.', 1)[0].lower() in WINDOWS_RESERVED_NAMES:
+            raise SystemExit('%s: reserved Windows device name not allowed: %s' % (label, relative))
+    return parts
+
+
+def safe_child(base_dir, relative, label):
+    """Join a recipe-supplied relative target and refuse absolute paths or escapes."""
+    parts = validate_relative_parts(relative, label)
     base_abs = os.path.realpath(base_dir)
     target = os.path.realpath(os.path.join(base_abs, *parts))
-    if os.path.commonpath([base_abs, target]) != base_abs or target == base_abs:
+    if (os.path.normcase(os.path.commonpath([base_abs, target])) != os.path.normcase(base_abs)
+            or os.path.normcase(target) == os.path.normcase(base_abs)):
         raise SystemExit('%s: destination escapes %s: %s' % (label, base_abs, relative))
     return target, '/'.join(parts)
 
@@ -234,6 +253,8 @@ def main():
     if len(add_mods) != 1:
         raise SystemExit('This pack variant expects exactly one add_mods entry in pack-recipe.json')
     al_entry = add_mods[0]
+    remove_mods = list(recipe.get('remove_mods') or DEFAULT_REMOVE_MODS)
+    forbidden = tuple(s.lower() for s in (recipe.get('forbidden_mod_substrings') or DEFAULT_FORBIDDEN))
     al_name = al_entry.get('file')
     if not isinstance(al_name, str) or not al_name or os.path.basename(al_name) != al_name or not al_name.lower().endswith('.jar'):
         raise SystemExit('invalid AschersLink jar file name in recipe: %r' % (al_name,))
@@ -258,21 +279,25 @@ def main():
     snapshots = tempfile.mkdtemp(prefix='pcl_pack_snap_')
     tmp_zip = None
     try:
+        pins = recipe.get('lab_input_sha256') or {}
+        if not isinstance(pins, dict):
+            raise SystemExit('lab_input_sha256 must be a mapping if present')
         base_zip, _base_sha = snapshot_input(base_zip_arg, 'base zip', snapshots, base_sha_expected)
         al_jar, al_sha = snapshot_input(al_jar_arg, 'AschersLink jar', snapshots, al_sha_expected)
         if al_entry.get('bytes') is not None:
             if not isinstance(al_entry['bytes'], int) or os.path.getsize(al_jar) != al_entry['bytes']:
                 raise SystemExit('AschersLink jar byte size mismatch')
 
-        ref_path, _ref_sha = snapshot_input(ref_json_arg, 'reference json', snapshots)
-        cp_snap, _ = snapshot_input(cp_path, 'classpath file', snapshots)
-        vj_path, _ = snapshot_input(version_json_path, 'lab version.json', snapshots)
-        java9args_snap, _ = snapshot_input(java9args, 'java9args.txt', snapshots)
-        lwjgl3ify_snap, _ = snapshot_input(lwjgl3ify_jar, 'lwjgl3ify jar', snapshots)
-        compat_client_snap, _ = snapshot_input(compat_client_path, 'compat client jar', snapshots)
+        ref_path, _ref_sha = snapshot_input(ref_json_arg, 'reference json', snapshots, pins.get('reference_json'))
+        cp_snap, _ = snapshot_input(cp_path, 'classpath file', snapshots, pins.get('classpath'))
+        vj_path, _ = snapshot_input(version_json_path, 'lab version.json', snapshots, pins.get('version_json'))
+        java9args_snap, _ = snapshot_input(java9args, 'java9args.txt', snapshots, pins.get('java9args'))
+        lwjgl3ify_snap, _ = snapshot_input(lwjgl3ify_jar, 'lwjgl3ify jar', snapshots, pins.get('lwjgl3ify'))
+        compat_client_snap, _ = snapshot_input(compat_client_path, 'compat client jar', snapshots, pins.get('compat_client'))
         compat_snaps = {}
         for name in LOCAL_COMPAT:
-            compat_snaps[name], _ = snapshot_input(os.path.join(dl, name), 'compat jar ' + name, snapshots)
+            compat_snaps[name], _ = snapshot_input(os.path.join(dl, name), 'compat jar ' + name, snapshots,
+                                                   pins.get('compat:' + name))
 
         replacements = []
         for item in recipe.get('replacement_mods') or []:
@@ -286,6 +311,23 @@ def main():
             expected = require_sha256(item.get('sha256'), label)
             snap, actual = snapshot_input(src, label, snapshots, expected)
             replacements.append((name, snap, actual))
+        extra_mods = []
+        for item in recipe.get('extra_mods') or []:
+            name = item.get('file')
+            if (not isinstance(name, str) or not name or os.path.basename(name) != name
+                    or '/' in name or '\\' in name or not name.lower().endswith('.jar')):
+                raise SystemExit('invalid extra mod file name: %r' % (name,))
+            label = 'extra mod %s' % name
+            raw_src = item.get('local_path')
+            if not raw_src:
+                raise SystemExit('extra mod input missing: %r' % (item,))
+            src = repo_relative(raw_src, PACK_ROOT, label)
+            expected = require_sha256(item.get('sha256'), label)
+            snap, actual = snapshot_input(src, label, snapshots, expected)
+            if item.get('bytes') is not None:
+                if not isinstance(item['bytes'], int) or os.path.getsize(snap) != item['bytes']:
+                    raise SystemExit('extra mod %s byte size mismatch' % name)
+            extra_mods.append((name, snap, actual))
         extras = []
         for item in recipe.get('extra_overrides') or []:
             raw_src = item.get('local_path')
@@ -320,6 +362,19 @@ def main():
                 raise SystemExit('extra override may not target reserved version files: ' + rel)
             safe_extras.append((rel, target, snap, actual))
         extras = safe_extras
+        safe_extra_mods = []
+        for name, snap, actual in extra_mods:
+            target, _ = safe_child(mods_dir_planned, name, 'extra mod %s' % name)
+            if any(name.casefold() == existing.casefold() for existing in remove_mods):
+                raise SystemExit('extra mod is also listed in remove_mods: ' + name)
+            safe_extra_mods.append((name, target, snap, actual))
+        extra_mods = safe_extra_mods
+        seen_mod_names = {}
+        for existing in [al_name, lwjgl_filename] + [x[0] for x in replacements] + [x[0] for x in extra_mods]:
+            key = existing.casefold()
+            if key in seen_mod_names:
+                raise SystemExit('duplicate mod jar name: ' + existing)
+            seen_mod_names[key] = True
 
         with io.open(ref_path, encoding='utf-8') as f:
             ref = json.load(f)
@@ -352,7 +407,7 @@ def main():
                     shutil.copyfileobj(src, dst)
 
         mods_dir = os.path.join(ver_dir_planned, 'mods')
-        for name in REMOVE_MODS:
+        for name in remove_mods:
             p = os.path.join(mods_dir, name)
             if not os.path.isfile(p):
                 raise SystemExit('base mod missing: ' + name)
@@ -361,8 +416,10 @@ def main():
         shutil.copy2(lwjgl3ify_snap, lwjgl_target)
         for _name, target, snap, _actual in replacements:
             shutil.copyfile(snap, target)
+        for _name, target, snap, _actual in extra_mods:
+            shutil.copyfile(snap, target)
         jars = sorted(f for f in os.listdir(mods_dir) if f.lower().endswith('.jar'))
-        expected_count = recipe.get('expected_mod_jar_count', 34)
+        expected_count = recipe.get('expected_mod_jar_count', 35)
         if not isinstance(expected_count, int) or len(jars) != expected_count:
             raise SystemExit('expected %d mod jars, got %d' % (expected_count, len(jars)))
         for item in recipe.get('required_mods') or []:
@@ -373,7 +430,7 @@ def main():
             if sha256(os.path.join(mods_dir, name)) != exp:
                 raise SystemExit('required mod mismatch: ' + name)
         for j in jars:
-            if j != os.path.basename(al_target) and any(s in j.lower() for s in FORBIDDEN):
+            if j != os.path.basename(al_target) and any(s in j.lower() for s in forbidden):
                 raise SystemExit('forbidden mod present: ' + j)
         for _rel, target, snap, _actual in extras:
             os.makedirs(os.path.dirname(target), exist_ok=True)
@@ -411,6 +468,7 @@ def main():
                 'VersionArgumentIndieV2:True',
                 'VersionArgumentJavaV2:1',
                 'VersionArgumentJavaRange:[21,22)',
+                'VersionAdvanceGC:1',
                 'VersionAdvanceJvm:@java9args.txt '
                 '-Dfml.ignoreInvalidMinecraftCertificates=true '
                 '-Dio.netty.allocator.type=unpooled '
@@ -455,6 +513,7 @@ def main():
             'mod_jars': len(jars),
             'libraries': len(libs),
             'replacements': [x[0] for x in replacements],
+            'extra_mods': [x[0] for x in extra_mods],
             'extra_overrides': [x[0] for x in extras],
             'local_compat_files': sorted(local_files),
             'skipped_natives': sorted(set(skipped)),

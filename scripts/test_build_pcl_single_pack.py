@@ -45,6 +45,7 @@ class PclBuilderTest(unittest.TestCase):
         os.makedirs(os.path.join(self.repo, 'scripts', 'reference'))
         os.makedirs(os.path.join(self.repo, 'pack_inputs', 'mods'))
         os.makedirs(os.path.join(self.repo, 'pack_inputs', 'falsepattern'))
+        os.makedirs(os.path.join(self.repo, 'pack_inputs', 'config'))
         self.cwd = os.path.join(self.tmp, 'elsewhere')
         os.makedirs(self.cwd)
         shutil.copy2(SCRIPT, os.path.join(self.repo, 'scripts', 'build_pcl_single_pack.py'))
@@ -59,6 +60,9 @@ class PclBuilderTest(unittest.TestCase):
         self.tick_old = b'tickindex old bytes'
         self.dep = b'downgraded dependency bytes'
         self.keep = b'keep mod bytes'
+        self.hodge = b'hodgepodge jar bytes'
+        self.hodge_cfg = b'hodgepodge cfg bytes'
+        self.hodge_early = b'hodgepodge early bytes'
         self.lwjgl = b'lwjgl3ify jar bytes'
         self.mojang_compat = b'mojang netty compat bytes'
         self.netty_shim = b'netty shim bytes'
@@ -67,6 +71,12 @@ class PclBuilderTest(unittest.TestCase):
             f.write(self.tick_new)
         with open(os.path.join(self.repo, 'pack_inputs', 'falsepattern', 'dep.jar'), 'wb') as f:
             f.write(self.dep)
+        with open(os.path.join(self.repo, 'pack_inputs', 'mods', 'hodgepodge-2.8.43-pre.jar'), 'wb') as f:
+            f.write(self.hodge)
+        with open(os.path.join(self.repo, 'pack_inputs', 'config', 'hodgepodge.cfg'), 'wb') as f:
+            f.write(self.hodge_cfg)
+        with open(os.path.join(self.repo, 'pack_inputs', 'config', 'hodgepodgeEarly.properties'), 'wb') as f:
+            f.write(self.hodge_early)
         for name, data in (
             ('mojang_netty_1.8.8_no_bootstrap.jar', self.mojang_compat),
             ('netty41_shim.jar', self.netty_shim),
@@ -107,7 +117,7 @@ class PclBuilderTest(unittest.TestCase):
             'pack_name': 'TestPack',
             'target_version': 'v9.9.9',
             'base': {'version': 'v0.4.2-perf', 'zip_name': 'base.zip', 'sha256': sha_file(self.base)},
-            'remove_mods': ['AschersRequiem-NetFix-1.0.jar', 'fastchunkcodec-1.0.jar'],
+            'remove_mods': ['AschersRequiem-NetFix-1.0.jar', 'fastchunkcodec-1.0.jar', 'AschersRequiem-FullscreenFix-1.0.jar'],
             'add_mods': [{
                 'file': 'ascherslink-0.1.0+1.7.10-forge.jar',
                 'sha256': sha(self.al),
@@ -127,12 +137,28 @@ class PclBuilderTest(unittest.TestCase):
                 'local_path': 'pack_inputs/mods/tickindex-1.0.jar',
                 'sha256': sha(self.tick_new),
             }],
+            'extra_mods': [{
+                'file': 'hodgepodge-2.8.43-pre.jar',
+                'local_path': 'pack_inputs/mods/hodgepodge-2.8.43-pre.jar',
+                'sha256': sha(self.hodge),
+                'bytes': len(self.hodge),
+            }],
             'extra_overrides': [{
                 'path': 'overrides/falsepattern/dep.jar',
                 'local_path': 'pack_inputs/falsepattern/dep.jar',
                 'sha256': sha(self.dep),
+            },
+            {
+                'path': 'overrides/config/hodgepodge.cfg',
+                'local_path': 'pack_inputs/config/hodgepodge.cfg',
+                'sha256': sha(self.hodge_cfg),
+            },
+            {
+                'path': 'overrides/config/hodgepodgeEarly.properties',
+                'local_path': 'pack_inputs/config/hodgepodgeEarly.properties',
+                'sha256': sha(self.hodge_early),
             }],
-            'expected_mod_jar_count': 4,
+            'expected_mod_jar_count': 5,
             'forbidden_mod_substrings': ['netfix', 'fastchunkcodec', 'keel', 'fullscreenfix'],
             'output_zip_name': 'out.zip',
         }
@@ -172,6 +198,9 @@ class PclBuilderTest(unittest.TestCase):
             self.assertEqual(self.tick_new, z.read('versions/灰烬余晖/mods/tickindex-1.0.jar'))
             self.assertEqual(self.keep, z.read('versions/灰烬余晖/mods/keep.jar'))
             self.assertEqual(self.dep, z.read('versions/灰烬余晖/falsepattern/dep.jar'))
+            self.assertEqual(self.hodge, z.read('versions/灰烬余晖/mods/hodgepodge-2.8.43-pre.jar'))
+            self.assertEqual(self.hodge_cfg, z.read('versions/灰烬余晖/config/hodgepodge.cfg'))
+            self.assertEqual(self.hodge_early, z.read('versions/灰烬余晖/config/hodgepodgeEarly.properties'))
             self.assertIn('versions/灰烬余晖/PCL/Setup.ini', names)
             self.assertIn('versions/灰烬余晖/java9args.txt', names)
             self.assertIn('versions/灰烬余晖/灰烬余晖.jar', names)
@@ -181,6 +210,7 @@ class PclBuilderTest(unittest.TestCase):
                 self.assertNotIn('versions/灰烬余晖/mods/' + gone, names)
             setup = z.read('versions/灰烬余晖/PCL/Setup.ini').decode('utf-8')
             self.assertIn('VersionArgumentJavaRange:[21,22)', setup)
+            self.assertIn('VersionAdvanceGC:1\n', setup)
             doc = json.loads(z.read('versions/灰烬余晖/灰烬余晖.json').decode('utf-8'))
             self.assertEqual(4, len(doc['libraries']))
             lib = doc['libraries'][0]
@@ -189,6 +219,34 @@ class PclBuilderTest(unittest.TestCase):
                              lib['downloads']['artifact']['url'])
             self.assertEqual('com.gtnewhorizons.retrofuturabootstrap.MainStartOnFirstThread', doc['mainClass'])
             self.assertTrue(os.path.isfile(out_zip + '.sha256.txt'))
+
+    def test_extra_mod_requires_sha_and_matching_bytes(self):
+        base = dict(self.recipe['extra_mods'][0])
+        cases = [
+            ('missing sha', lambda item: item.pop('sha256', None), 'sha256 is required'),
+            ('bad sha', lambda item: item.__setitem__('sha256', '0' * 64), 'SHA-256 mismatch after snapshot'),
+            ('bad bytes', lambda item: item.__setitem__('bytes', 1), 'byte size mismatch'),
+        ]
+        for label, change, expected in cases:
+            item = dict(base)
+            change(item)
+            self.recipe['extra_mods'] = [item]
+            self.write_recipe()
+            out_dir = os.path.join(self.tmp, 'outdir_' + label.replace(' ', '_'))
+            r = self.build('--out-dir', out_dir, '--no-verify-output-hash')
+            self.assertNotEqual(0, r.returncode, label)
+            self.assertIn(expected, r.stdout + r.stderr, label)
+            self.assertFalse(os.path.exists(os.path.join(out_dir, 'out.zip')), label)
+        self.recipe['extra_mods'] = [base]
+
+    def test_extra_mod_cannot_duplicate_existing_mod_name(self):
+        self.recipe['extra_mods'][0]['file'] = 'tickindex-1.0.jar'
+        self.write_recipe()
+        out_dir = os.path.join(self.tmp, 'outdir')
+        r = self.build('--out-dir', out_dir, '--no-verify-output-hash')
+        self.assertNotEqual(0, r.returncode)
+        self.assertIn('duplicate mod jar name', r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(out_dir, 'out.zip')))
 
     def test_lab_dir_is_required_without_hardcoded_user_path(self):
         r = self.build('--out-dir', os.path.join(self.tmp, 'outdir'), lab=False)
@@ -245,6 +303,26 @@ class PclBuilderTest(unittest.TestCase):
             self.assertNotEqual(0, r.returncode)
             self.assertIn('reserved version files', r.stdout + r.stderr)
             self.assertFalse(os.path.exists(out_zip))
+
+    def test_windows_alias_segments_are_rejected(self):
+        out_zip = os.path.join(self.tmp, 'outdir', 'out.zip')
+        for bad in ('overrides/mods./evil.jar', 'overrides/mods /evil.jar', 'overrides/mods:evil.jar',
+                    'overrides/PCL./Setup.ini', 'overrides/CON.txt', 'overrides/NUL/x', 'overrides/file. '):
+            self.recipe['extra_overrides'][0]['path'] = bad
+            self.write_recipe()
+            r = self.build('--out-dir', os.path.join(self.tmp, 'outdir'), '--no-verify-output-hash')
+            self.assertNotEqual(0, r.returncode, bad)
+            self.assertIn('Windows', r.stdout + r.stderr, bad)
+            self.assertFalse(os.path.exists(out_zip))
+
+    def test_lab_input_sha_mismatch_is_rejected(self):
+        self.recipe['lab_input_sha256'] = {'reference_json': '0' * 64}
+        self.write_recipe()
+        out_dir = os.path.join(self.tmp, 'outdir')
+        r = self.build('--out-dir', out_dir, '--no-verify-output-hash')
+        self.assertNotEqual(0, r.returncode)
+        self.assertIn('SHA-256 mismatch', r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(out_dir, 'out.zip')))
 
     def test_input_outside_repo_is_rejected(self):
         outside = os.path.join(self.tmp, 'outside.jar')

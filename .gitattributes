@@ -1,0 +1,2 @@
+# Pinned pack inputs are consumed byte-for-byte by the builder; never apply EOL conversion.
+pack_inputs/** -text -diff

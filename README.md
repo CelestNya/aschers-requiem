@@ -1,6 +1,6 @@
 # 灰烬余晖（Aschers' Requiem）
 
-> **Fork 提示（CelestNya/aschers-requiem）**：下方“上游原文”段保留 `v0.4.2-cf.zip` / Java 8 的旧说明，仅作上游版本历史。本 fork 当前发布 **`v0.4.3` PCL 单包（JDK21，34 个模组 jar）**，下载 [aschers-requiem-v0.4.3-pcl.zip](https://github.com/CelestNya/aschers-requiem/releases)；当前安装、构建与校验说明见下方「AschersLink 定制版」。「上游原文」以下到分隔线 `---` 为上游原文，不作改动。
+> **Fork 提示（CelestNya/aschers-requiem）**：下方“上游原文”段保留 `v0.4.2-cf.zip` / Java 8 的旧说明，仅作上游版本历史。本 fork 的**当前候选版**为 `v0.4.3` PCL 单包（JDK21 + 分代 ZGC，35 个模组 jar，含 Hodgepodge 2.8.43-pre），产物由下方命令在本地构建并校验，尚未建 v0.4.3 Release 或上传该资产；当前构建与校验说明见下方「AschersLink 定制版」。「上游原文」以下到分隔线 `---` 为上游原文，不作改动。
 
 Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的核科技（HBM-NTM 1.0.27_X5896）为核心，搭配 HQM 任务书提供章节式引导。
 
@@ -59,7 +59,7 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 > 上面主体内容与上游 `LeHon-HCl/aschers-requiem` 原版 README 保持一致，避免上游更新 README 时产生冲突。本节说明本 fork 的定制版如何分发与构建。
 
 - **定位**：本 fork 是「在官方整合包基础上用 AschersLink 替换原 `AschersRequiem-NetFix-1.0.jar`」的**配方与构建仓**。按上游惯例，约 110 MB 的整合包 zip 属于构建产物，只发布在本 fork 的 [Releases](https://github.com/CelestNya/aschers-requiem/releases)，不提交进 git。
-- **当前候选版**：`v0.4.3` PCL 单包（基于 **`v0.4.2-perf`** 性能基座，完整保留 Lumi 与 TickIndex；FCC 的 libdeflate 已内置于 AschersLink，NetFix 被替换，共 34 个模组 jar；JDK21 + RFB + lwjgl3ify 3.1.3 + Netty 4.1.93 库层由 `PCL/Setup.ini` 与 Maven 坐标声明）。当前钉 AschersLink `b7761b6` / jar SHA-256 `889dfa15…cdaf`（1,939,472 B），输出 `aschers-requiem-v0.4.3-pcl.zip` 的预期 SHA-256 为 `b3df0a84…681b`。
+- **当前候选版**：`v0.4.3` PCL 单包（基于 **`v0.4.2-perf`** 性能基座，完整保留 Lumi 与 TickIndex；FCC 的 libdeflate 已内置于 AschersLink，NetFix 被替换，共 35 个模组 jar，其中包含新合入的 `hodgepodge-2.8.43-pre.jar` 与 ZGC 特性配置；JDK21 + RFB + lwjgl3ify 3.1.3 + Netty 4.1.93 库层由 `PCL/Setup.ini` 与 Maven 坐标声明；`Setup.ini` 写入 `VersionAdvanceGC:1`，由 PCL 在 Java 21 的 `[21,22)` 下选择分代 ZGC）。当前钉 AschersLink `b7761b6` / jar SHA-256 `889dfa15…cdaf`（1,939,472 B），输出 `aschers-requiem-v0.4.3-pcl.zip` 的预期 SHA-256 为 `410e52e4…e583`（130,911,196 B，197 条目）。
   - 注意：旧预发布 `v0.4.3-ascherslink` 曾误用上游非 perf `v0.4.2` 基座导致丢失 Lumi/TickIndex，**已作废**，勘误与验收证据见 `docs/AschersLink_perf基座恢复说明.md`。
   - 上游 PR #1 已主动撤回，待本 fork 内整理与审计完成、实测达标后再评估是否向上游提交。
 - **配方文件**：根目录 `pack-recipe.json` 用文本明确记录基座上游 zip 的 SHA-256、移除/加入的模组、模组 jar 的来源 commit 与 SHA-256、`replacement_mods`/`extra_overrides` 的输入与哈希，以及预期输出 `aschers-requiem-v0.4.3-pcl.zip` 的 SHA-256。
@@ -73,9 +73,9 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
     --out-dir ./build/v0.4.3-pcl
   ```
 
-  脚本读取根目录 `pack-recipe.json`，默认版本参考 JSON 为仓库内 `scripts/reference/pcl_single_pack_1.7.10.json`（不读取本机真实 PCL2 实例）。`--lab-dir` 可用环境变量 `PACK_PCL_LAB_DIR` 代替；`--base-zip`/`--al-jar` 默认相对整合包父目录的 `runtime/jdk21_lab/base/` 与 `dist/`，在独立 worktree 或其他机器请显式传入。基座 zip、AschersLink jar、`replacement_mods`、`extra_overrides`、lab 资产与参考 JSON 均先复制到私有快照再校验 SHA-256；`replacement_mods`/`extra_overrides` 的 `sha256` 必须为 64 位十六进制（`--no-verify-output-hash` 也不能跳过）；输入路径不得逃出仓库根，目标路径不得为绝对路径或含 `..`，`extra_overrides` 不得写入 `mods/`、`PCL/` 或版本 JSON/jar。
+  脚本读取根目录 `pack-recipe.json`，默认版本参考 JSON 为仓库内 `scripts/reference/pcl_single_pack_1.7.10.json`（不读取本机真实 PCL2 实例）。`--lab-dir` 可用环境变量 `PACK_PCL_LAB_DIR` 代替；`--base-zip`/`--al-jar` 默认相对整合包父目录的 `runtime/jdk21_lab/base/` 与 `dist/`，在独立 worktree 或其他机器请显式传入。基座 zip、AschersLink jar、`replacement_mods`、`extra_overrides`、lab 资产与参考 JSON 均先复制到私有快照；其中基座、AschersLink、替换/附加输入和配方 `lab_input_sha256` 固定值（reference JSON、classpath、version.json、java9args、lwjgl3ify 与 2 个 compat jar）会校验 SHA-256，缺失或格式错误的必填 `sha256` 直接失败（`--no-verify-output-hash` 也不能跳过）；未固定的 lab 输入只记录哈希；输入路径不得逃出仓库根，目标路径不得为绝对路径或含 `..`，`extra_overrides` 不得写入 `mods/`、`PCL/` 或版本 JSON/jar。`extra_mods` 是除 AschersLink 之外额外合入的固定模组（当前为 `hodgepodge-2.8.43-pre.jar`，输入 `pack_inputs/mods/hodgepodge-2.8.43-pre.jar`，SHA-256 `d0a38466…2541`，1,436,348 B），同样经私有快照、必填 SHA-256、目标路径与字节数校验后复制到 `mods/`。验证用 Hodgepodge 配置随 `extra_overrides` 写入版本身份目录 `config/hodgepodge.cfg` 与 `config/hodgepodgeEarly.properties`（均固定 SHA-256）。
 
-  **逐字节复现要求 CPython 链接标准上游 zlib，而非 zlib-ng**：本机实测 Python 3.14.3 / zlib 1.3.2（msys2 `D:/Dev/msys2/ucrt64/bin/python.exe`）重建得到配方预期 `b3df0a84…681b`（129,651,256 B）；默认 Python 3.15 / zlib-ng 1.3.1.zlib-ng 会生成不同压缩流（`40fa1d17…3860`），脚本会报错并提示，且不发布 zip。仅需检查非发布构建时才加 `--no-verify-output-hash`。校验产物：`python -X utf8 scripts/verify_pcl_single_pack.py --zip <zip>`。回归测试：`python -X utf8 -m unittest scripts.test_build_ascherslink_release scripts.test_build_pcl_single_pack`（9 + 14 项）。
+  **逐字节复现要求 CPython 链接标准上游 zlib，而非 zlib-ng**：本机实测 Python 3.14.3 / zlib 1.3.2（msys2 `D:/Dev/msys2/ucrt64/bin/python.exe`）重建得到配方预期 `410e52e4…e583`（130,911,196 B）；默认 Python 3.15 / zlib-ng 1.3.1.zlib-ng 会生成不同压缩流（`40fa1d17…3860`），脚本会报错并提示，且不发布 zip。仅需检查非发布构建时才加 `--no-verify-output-hash`。校验产物：`python -X utf8 scripts/verify_pcl_single_pack.py --zip <zip>`。回归测试：`python -X utf8 -m unittest scripts.test_build_ascherslink_release scripts.test_build_pcl_single_pack`（10 + 19 项）。
 - **历史/备用：CurseForge 格式构建器（`scripts/build_ascherslink_release.py`）**：2027-01-02 上午之前使用，输出 `-cf.zip`，脚本与 9 项回归仍保留。它把基座 `overrides/` 铺平并重写 `manifest.json`、`modlist.html`，**不能**用于产出当前 PCL 单包或校验其 `expected_output_sha256`；仅在有需要恢复 CF 格式时参考。命令示例：
 
   ```bash
@@ -85,9 +85,9 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
     --out-dir ./build/v0.4.3-cf \
     --out-zip ./build/aschers-requiem-v0.4.3-cf.zip
   ```
-- **第二轮（2027-01-02）新增配方字段**：`replacement_mods` 用 `pack_inputs/mods/` 中的新 jar 替换基座自带模组（当前为 `tickindex-1.0.jar`，SHA-256 `6b84ddf5…713f`，preInit 默认不再运行重型 selfTest/预链接，诊断用 `-Dtickindex.selfTest=true`）；`extra_overrides` 把 `pack_inputs/falsepattern/` 的 JDK21 依赖缓存（`xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar` 及 `.sha512`）写入 `overrides/falsepattern/`（`downgraded-8` 仍保留）。`pack_inputs/` 与 `pack-recipe.json` 的 SHA-256 均为构建硬校验输入。
+- **第二轮（2027-01-02）新增配方字段**：`replacement_mods` 用 `pack_inputs/mods/` 中的新 jar 替换基座自带模组（当前为 `tickindex-1.0.jar`，SHA-256 `6b84ddf5…713f`，preInit 默认不再运行重型 selfTest/预链接，诊断用 `-Dtickindex.selfTest=true`）；`extra_overrides` 把 `pack_inputs/falsepattern/` 的 JDK21 依赖缓存（`xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar` 及 `.sha512`）写入 `overrides/falsepattern/`（`downgraded-8` 仍保留）。2027-01-02 晚些的 ZGC/Hodgepodge feat 追加：`extra_mods` 合入已验证的 `hodgepodge-2.8.43-pre.jar`（34 → 35 个模组 jar），PCL 构建器在 `Setup.ini` 写入 `VersionAdvanceGC:1`（分代 ZGC feat，不向 `VersionAdvanceJvm` 注入 GC 参数），并带入 `pack_inputs/config/` 的 `hodgepodge.cfg`（79,801 B，`bec822eb…a1c85`）与 `hodgepodgeEarly.properties`（244 B，`1f8461bb…6f9c`）。`pack_inputs/` 与 `pack-recipe.json` 的 SHA-256 均为构建硬校验输入。
 - **输入来源**：`ascherslink-0.1.0+1.7.10-forge.jar` 由 `--al-jar` 传入，不提交进仓库，对应 `vendor/AschersLink` @ `b7761b6`（PR #2 分支 `fix/mainline-jdk21-review` 的 `:platform:legacy:1.7.10-forge:build` 产物，1,939,472 字节，SHA-256 `889dfa15…cdaf`）；`pack_inputs/mods/tickindex-1.0.jar` 为 TickIndexer 源码（工作机 `mc_opt/tickindex`，非 git 仓库）以 `python build.py` 重建的产物；`pack_inputs/falsepattern/` 两份文件来自 JDK21 实机 DepLoader 缓存并经 `.sha512` 校验。基座 `aschers-requiem-v0.4.2-perf.zip`（SHA-256 `dfa47c3f…8bef`）不随仓库分发，本轮曾从本机回收站恢复后放入 `runtime/jdk21_lab/base/` 作为构建输入。
-- **JDK21 库层交付形态**：`aschers-requiem-v0.4.3-pcl.zip` 为 PCL 普通压缩包单包（顶层 `versions/灰烬余晖/` 与 `libraries/`），版本 JSON 与 Maven 库坐标已包含 JDK21 + RFB + lwjgl3ify 3.1.3 + Netty 4.1.93 全套（77 个 `libraries`）；仅 3 个自建兼容件随包，标准库由 PCL 内建补库。`PCL/Setup.ini` 选择 Java `[21,22)`，`PCL/config.json` 设 `InstanceMigratedJava: true`，不打包 JDK。本配方中的 `replacement_mods` / `extra_overrides` 也已纳入单包（TickIndex 瘦身与 `downgraded-17` 缓存）。
+- **JDK21 库层交付形态**：`aschers-requiem-v0.4.3-pcl.zip` 为 PCL 普通压缩包单包（顶层 `versions/灰烬余晖/` 与 `libraries/`），版本 JSON 与 Maven 库坐标已包含 JDK21 + RFB + lwjgl3ify 3.1.3 + Netty 4.1.93 全套（77 个 `libraries`）；仅 3 个自建兼容件随包，标准库由 PCL 内建补库。`PCL/Setup.ini` 选择 Java `[21,22)` 并写 `VersionAdvanceGC:1` 启用分代 ZGC，`PCL/config.json` 设 `InstanceMigratedJava: true`，不打包 JDK。本配方中的 `replacement_mods` / `extra_mods` / `extra_overrides` 也已纳入单包（TickIndex 瘦身、`downgraded-17` 缓存、Hodgepodge 2.8.43-pre 与其验证用配置）。
 - **分支约定**：`main` 为本 fork 定制版配方与文档主线；`upstream` remote 仅用于只读跟踪上游，已在本地配置禁止向 `upstream` 推送（push URL 设为 `DISABLED`）。
 - **文档入口**：
   - perf 基座恢复与失误勘误（必读）：`docs/AschersLink_perf基座恢复说明.md`
@@ -133,6 +133,6 @@ Minecraft 1.7.10 · Forge 10.13.4.1614 的核科技主题整合包，以 HBM 的
 
 ## 当前状态对齐（2027-01-02 10:35）
 
-- 本 fork 当前交付为 `v0.4.3` PCL 单包：`pack-recipe.json` 与 `vendor/AschersLink` 钉 AschersLink `b7761b6`（分支 `fix/mainline-jdk21-review`）/ jar SHA-256 `889dfa15…cdaf`（1,939,472 B）；输出 `aschers-requiem-v0.4.3-pcl.zip` 预期 SHA-256 `b3df0a84…681b`（129,651,256 B，194 条目、34 个模组 jar、77 个 `libraries`）；`PCL/Setup.ini` 选择 Java `[21,22)`，不再要求 Java 8。
+- 本 fork 当前交付为 `v0.4.3` PCL 单包：`pack-recipe.json` 与 `vendor/AschersLink` 钉 AschersLink `b7761b6`（分支 `fix/mainline-jdk21-review`）/ jar SHA-256 `889dfa15…cdaf`（1,939,472 B）；输出 `aschers-requiem-v0.4.3-pcl.zip` 预期 SHA-256 `410e52e4…e583`（130,911,196 B，197 条目、35 个模组 jar（含 Hodgepodge 2.8.43-pre）、77 个 `libraries`）；`PCL/Setup.ini` 选择 Java `[21,22)` 并写 `VersionAdvanceGC:1` 启用分代 ZGC，不再要求 Java 8。
 - 上面「上游原文」段（Java 8 / `v0.4.2-cf.zip`）仅为上游历史，旧 `-cf.zip` 构建流程标注为历史/备用。旧状态值 `55e181b` / `3115ae3d…` / `668f8888…`（旧 jar 字节数配方曾记 1,929,801 B、历史文档写 1,929,633 B，均属旧钉版）已被后续提交取代，不再代表当前状态。
 - **移交总索引**：`D:\Projects\aschers-requiem\docs\INDEX.md`；全部手尾留档：`D:\Projects\aschers-requiem\docs\HANDOFF_2027-01-02.md`；会话过程时间线：`mc_opt\HANDOFF.md`。
