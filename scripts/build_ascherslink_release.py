@@ -63,20 +63,39 @@ def repo_relative(path, repo_root, label):
     return resolved
 
 
-def safe_child(base_dir, relative, label):
-    """Join a recipe-supplied relative target and refuse absolute paths or '..' escapes."""
+WINDOWS_RESERVED_NAMES = frozenset(
+    {'con', 'prn', 'aux', 'nul'} | {'com%d' % i for i in range(1, 10)} | {'lpt%d' % i for i in range(1, 10)}
+)
+
+
+def validate_relative_parts(relative, label):
+    """Reject Windows aliases and device names before they can normalize into protected targets."""
     if not isinstance(relative, str) or not relative.strip():
-        raise SystemExit(f'{label}: empty relative destination')
+        raise SystemExit('%s: empty relative destination' % label)
     normalized = relative.replace('\\', '/')
     if os.path.isabs(normalized) or normalized.startswith('/') or re.match(r'^[A-Za-z]:', normalized):
-        raise SystemExit(f'{label}: absolute destination not allowed: {relative}')
+        raise SystemExit('%s: absolute destination not allowed: %s' % (label, relative))
     parts = [p for p in normalized.split('/') if p not in ('', '.')]
     if any(p == '..' for p in parts) or not parts:
-        raise SystemExit(f'{label}: destination may not contain .. or be empty: {relative}')
+        raise SystemExit('%s: destination may not contain .. or be empty: %s' % (label, relative))
+    for part in parts:
+        if ':' in part or any(ord(c) < 32 for c in part):
+            raise SystemExit('%s: invalid Windows path segment: %s' % (label, relative))
+        if part != part.rstrip('. ') or part.strip() != part:
+            raise SystemExit('%s: Windows alias (trailing dot/space) not allowed: %s' % (label, relative))
+        if part.split('.', 1)[0].lower() in WINDOWS_RESERVED_NAMES:
+            raise SystemExit('%s: reserved Windows device name not allowed: %s' % (label, relative))
+    return parts
+
+
+def safe_child(base_dir, relative, label):
+    """Join a recipe-supplied relative target and refuse absolute paths or escapes."""
+    parts = validate_relative_parts(relative, label)
     base_abs = os.path.realpath(base_dir)
     target = os.path.realpath(os.path.join(base_abs, *parts))
-    if os.path.commonpath([base_abs, target]) != base_abs or target == base_abs:
-        raise SystemExit(f'{label}: destination escapes {base_abs}: {relative}')
+    if (os.path.normcase(os.path.commonpath([base_abs, target])) != os.path.normcase(base_abs)
+            or os.path.normcase(target) == os.path.normcase(base_abs)):
+        raise SystemExit('%s: destination escapes %s: %s' % (label, base_abs, relative))
     return target, '/'.join(parts)
 
 
@@ -120,9 +139,10 @@ def verify_required_mods(mods_dir, jars, required_mods):
         name = req['file']
         if name not in jars:
             raise SystemExit(f'Required mod missing from pack: {name} (reason: {req.get("reason", "")})')
+        expected = require_sha256(req.get('sha256'), f'required mod {name}')
         actual = sha256_file(os.path.join(mods_dir, name))
-        if req.get('sha256') and actual != req['sha256']:
-            raise SystemExit(f'Required mod SHA-256 mismatch for {name}: {actual} != {req["sha256"]}')
+        if actual != expected:
+            raise SystemExit(f'Required mod SHA-256 mismatch for {name}: {actual} != {expected}')
     return True
 
 

@@ -186,6 +186,20 @@ class BuilderTest(unittest.TestCase):
         self.assertNotEqual(0, r.returncode)
         self.assertIn('SHA-256 mismatch', r.stdout + r.stderr)
 
+    def test_required_mod_without_sha_is_rejected(self):
+        self.recipe['required_mods'][0].pop('sha256', None)
+        self.write_recipe()
+        r = self.build('--no-verify-output-hash')
+        self.assertNotEqual(0, r.returncode)
+        self.assertIn('sha256 is required', r.stdout + r.stderr)
+
+    def test_alias_override_destination_is_rejected(self):
+        self.recipe['extra_overrides'][0]['path'] = 'overrides/mods./evil.jar'
+        self.write_recipe()
+        r = self.build('--no-verify-output-hash')
+        self.assertNotEqual(0, r.returncode)
+        self.assertIn('Windows', r.stdout + r.stderr)
+
     def test_bad_output_hash_publishes_nothing(self):
         self.recipe['expected_output_sha256'] = 'f' * 64
         self.write_recipe()

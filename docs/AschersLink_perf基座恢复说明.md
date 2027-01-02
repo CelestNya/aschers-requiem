@@ -50,8 +50,9 @@
 - **TickIndex 工业档验证边界**：其内部 `tickindex.budget` 默认值为 `true`（jar 字节码 `System.getProperty("tickindex.budget", "true")` 确认）。历史第 4 轮 ABBA 结论为“方向偏正但不显著、自身最大开销尖峰未达标”，随 perf 包保留是沿用既有 perf 基座决策，**不得单独把 TickIndex 写进已验证的性能宣传词**。
 - **基座 zip 的长期可获取性**：`v0.4.2-perf.zip` 目前仍在本地 `releases/` 目录，尚未上传到远端 Release。在新机器仅凭 git 复现时需先取得该基座 zip 并核对上述 SHA-256；后续若确认发布流程，可将基座 zip 作为不可变资产挂到 fork 的独立基座 Release 并回填下载 URL。
 
-## 当前状态对齐（2027-01-01 22:50）
+## 当前状态对齐（2027-01-02 10:35）
 
-- 整合包主仓 `D:\Projects\aschers-requiem\pack` 当前 HEAD `287c313`，`pack-recipe.json` 与 `vendor/AschersLink` 仍钉 AschersLink `55e181b` / jar SHA256 `3115ae3d…`、README 仍要求 Java 8；**这些是本仓尚未更新的真实状态，不是笔误**，更新待批准。
-- 模组主线已前进到 `311eb65`（JDK21/lwjgl3ify + Netty 4.1.93 + 四 feat + 上游 Keel `fa00330`），新 jar SHA256 `668f8888…bcee`、大小 1,929,633 B。整合包配方、子模块钉版、jar 哈希、库层 4.1 资产与 Java 运行时要求需等用户批准后才更新并重打包回归；在此之前**不要拿本仓 README/配方描述当模组主线现状**。
+- 本文前述“当前状态对齐（2027-01-01 22:50）”描述的是历史时点快照（当时 `pack` HEAD `287c313`、钉 `55e181b` / `3115ae3d…`、README 还要求 Java 8），**现已过时**，仅作为审计历史保留，各文档正文未回改。
+- 当前交付为 `v0.4.3` PCL 单包：`pack-recipe.json` 与 `vendor/AschersLink` 钉 AschersLink `b7761b6` / jar SHA-256 `889dfa15…cdaf`（1,939,472 B），输出 `aschers-requiem-v0.4.3-pcl.zip` 预期 SHA-256 `b3df0a84…681b`（129,651,256 B，194 条目、34 个模组 jar、77 个 `libraries`），Java `[21,22)` 由 `PCL/Setup.ini` 选择；复现命令与 zlib 要求见本仓 `README.md`。
+- 旧状态值 `55e181b` / `3115ae3d…` / `668f8888…`（旧 jar 字节数配方曾记 1,929,801 B、本文历史写 1,929,633 B）均已被后续提交取代，不再代表当前状态。
 - **移交总索引**：`D:\Projects\aschers-requiem\docs\INDEX.md`；全部手尾留档：`D:\Projects\aschers-requiem\docs\HANDOFF_2027-01-02.md`；会话过程时间线：`mc_opt\HANDOFF.md`。

@@ -10,7 +10,8 @@
   },
   "remove_mods": [
     "AschersRequiem-NetFix-1.0.jar",
-    "fastchunkcodec-1.0.jar"
+    "fastchunkcodec-1.0.jar",
+    "AschersRequiem-FullscreenFix-1.0.jar"
   ],
   "remove_notes": {
     "AschersRequiem-NetFix-1.0.jar": "由 AschersLink 替换网络栈",
@@ -40,11 +41,21 @@
       "jar_url": null
     }
   ],
-  "expected_mod_jar_count": 34,
+  "extra_mods": [
+    {
+      "file": "hodgepodge-2.8.43-pre.jar",
+      "local_path": "pack_inputs/mods/hodgepodge-2.8.43-pre.jar",
+      "sha256": "d0a3846623cac424018945f1e582a3169cf207103627e528ba8be6dc62a52541",
+      "bytes": 1436348,
+      "reason": "已在 JDK21 稳定性栈 J21_AL（含 Hodgepodge 2.8.43-pre）验证，J21_STABILITY_PASS"
+    }
+  ],
+  "expected_mod_jar_count": 35,
   "forbidden_mod_substrings": [
     "netfix",
     "fastchunkcodec",
-    "keel"
+    "keel",
+    "fullscreenfix"
   ],
   "replacement_mods": [
     {
@@ -64,8 +75,30 @@
       "path": "overrides/falsepattern/xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar.sha512",
       "local_path": "pack_inputs/falsepattern/xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-1.3.5-downgraded-17.jar.sha512",
       "sha256": "c53986a61074407663e25f290621f992a4ac3911a5a1e736ac60ac5e39f99489"
+    },
+    {
+      "path": "overrides/config/hodgepodge.cfg",
+      "local_path": "pack_inputs/config/hodgepodge.cfg",
+      "sha256": "bec822eb14203e8db3458cbba9611bcc03672206705b2b0c6a57486d2d0a1c85",
+      "reason": "验证环境 base_gd/config/hodgepodge.cfg（含 fixResizableFullscreen/fixUnfocusedFullscreen=true）"
+    },
+    {
+      "path": "overrides/config/hodgepodgeEarly.properties",
+      "local_path": "pack_inputs/config/hodgepodgeEarly.properties",
+      "sha256": "1f8461bb2628846203075c1d6cef83a8a099ab66f2a452068d590c504c026f9c",
+      "reason": "验证环境 base_gd/config/hodgepodgeEarly.properties"
     }
   ],
   "output_zip_name": "aschers-requiem-v0.4.3-pcl.zip",
-  "expected_output_sha256": "b3df0a840bee86063725617b11da7c74ce6d5cb0dada2b903fef614cd7bd681b"
+  "lab_input_sha256": {
+    "reference_json": "73df17a42dc5979c4e28068b7b6a31386fb406c04464de26235cb3388dd394ea",
+    "classpath": "a2b3cf529ca4e049543928aac1a427f49af0b0731f0469ba547b9fc7db8fa5e4",
+    "version_json": "8b78c131b8487710572fff29b3e06c348159ab3a39d3380c0c08a10caa95274f",
+    "java9args": "4323ca4203c84371d4fe1698dad306f81858be97bfe6da2606e7fd1b81749c9d",
+    "lwjgl3ify": "45a20365c4675a0dbfede1e99540e60350167a34c467a8a96aa913224e074a87",
+    "compat_client": "7cbedbf61bade692cabd11c0cbcb2e15e95ec29ef9e1863154c852917034986f",
+    "compat:mojang_netty_1.8.8_no_bootstrap.jar": "7ec465ddd3cc888fa641e638be611e226eed5d9e43f368ad2f386aaeebb5b1c1",
+    "compat:netty41_shim.jar": "826bd4379fe71d8972c29c186bf9fe413bb26e78077cda2e78ae7b4f49f81c87"
+  },
+  "expected_output_sha256": "410e52e4975bf1e1f08b306139d72716f4adb6fe3d64217764053aa88471e583"
 }
